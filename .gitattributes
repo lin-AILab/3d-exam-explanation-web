@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.jpg binary
+*.webp binary
+*.mp3 binary
+*.gif binary
+*.zip binary
+# These offline deliverables are checksummed as exact bytes.
+examples/physics.html binary

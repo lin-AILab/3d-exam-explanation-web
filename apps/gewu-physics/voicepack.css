@@ -1,0 +1,29 @@
+#settings8 .packPanel{
+ display:grid;grid-template-columns:minmax(0,1fr);min-width:0;gap:.47em;
+ background:linear-gradient(120deg,#f4edff,#fffbf1);border:1px solid #e1d3fb;
+ padding:.85em 1em;border-radius:14px;color:#403450;line-height:1.55;
+ overflow-wrap:anywhere;white-space:normal
+}
+#settings8 .packPanel .packRow{display:flex;align-items:center;gap:.6em;flex-wrap:wrap}
+#settings8 .packPanel strong{flex:1 1 auto;color:#342053}
+#settings8 .packPanel button{
+ min-width:0;max-width:100%;min-height:40px;white-space:normal;
+ line-height:1.4;overflow-wrap:anywhere;scroll-margin-block:8px
+}
+#settings8 .packPanel :is(button,input):focus-visible{outline:3px solid #6628bc;outline-offset:3px}
+#settings8 .packPanel #packChoose{background:linear-gradient(100deg,#7838d8,#5221aa);color:white;font-weight:600;padding:.6em .9em}
+#settings8 .packPanel #packChoose[aria-disabled=true]{opacity:.6;cursor:wait}
+#settings8 .packPanel :is(#packRemove,#packSound){background:white;color:#572d84;border:1px solid #d6c5ef}
+#settings8 .packPanel [hidden]{display:none}
+#settings8 .packPanel :is(#packReason,#packHelp,#packStatus,label){font-size:max(.9em,14px)}
+#packStatus{color:#6330a0;font-weight:600;line-height:1.4}
+#packHelp{border-top:1px solid #dfd3ef;padding-top:.57em;margin-top:.14em}
+#settings8 .packPanel label{display:flex;align-items:center;gap:.55em;min-height:34px;cursor:pointer}
+#settings8 .packPanel #packKeep{flex:none;width:1.15em;height:1.15em;margin:0;scroll-margin-block:8px}
+#settings8 .packPanel small{color:#645476;font-size:max(.8em,13px)}
+@media(max-width:410px){
+ #settings8 .packPanel{padding:.72em}
+ #settings8 .packPanel .packRow{gap:.42em}
+ #settings8 .packPanel button{min-height:44px}
+ #settings8 .packPanel #packChoose{flex:1 1 auto}
+}

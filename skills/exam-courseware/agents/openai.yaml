@@ -1,0 +1,4 @@
+interface:
+  display_name: "五年真题互动课堂"
+  short_description: "输入课程名，核对近五年真题，制作带同步板书和学科互动的离线讲解网页"
+  default_prompt: "请用 $exam-courseware 根据我输入的科目，制作最近五个考试年度的真题互动精讲网页。"

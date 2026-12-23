@@ -1,0 +1,86 @@
+name: Prepare a draft or publish the demo site
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: Choose one reviewed operation
+        type: choice
+        required: true
+        options:
+          - verify-only
+          - create-draft
+          - publish-pages
+      version:
+        description: Version for the draft release
+        type: string
+        default: v1.0.0
+permissions:
+  contents: read
+concurrency:
+  group: reviewed-publication
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Rebuild and validate
+        run: |
+          python -B tools/privacy.py .
+          python -B tools/build.py
+          git diff --exit-code --stat -- docs examples
+          python -B tools/release.py "$RUNNER_TEMP/candidate"
+      - name: Run the offline and online browser tests
+        run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+          python -B tests/browser.py
+          python -B tests/online.py
+      - name: Prepare the reviewed static site
+        if: inputs.action == 'publish-pages'
+        run: |
+          python -B tools/pages.py "$RUNNER_TEMP/site"
+          python -B tools/privacy.py "$RUNNER_TEMP/site"
+      - uses: actions/upload-pages-artifact@v4
+        if: inputs.action == 'publish-pages'
+        with:
+          path: ${{ runner.temp }}/site
+  pages:
+    if: inputs.action == 'publish-pages'
+    needs: verify
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deploy
+  draft:
+    if: inputs.action == 'create-draft'
+    needs: verify
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Prepare reviewed artifacts
+        run: python3 -B tools/release.py "$RUNNER_TEMP/candidate"
+      - name: Leave the release in draft state
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ inputs.version }}
+        run: |
+          [[ "$VERSION" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || exit 1
+          gh release create "$VERSION" "$RUNNER_TEMP/candidate/exam-courseware.zip" "$RUNNER_TEMP/candidate/physics.html" --draft --target "$GITHUB_SHA" --title "Gewu Classroom $VERSION" --notes-file guide/RELEASE_NOTES.md

@@ -1,0 +1,16 @@
+#lab.room8 #lessonAudioStatus {
+ position:absolute; left:50%; bottom:calc(100% + 8px); transform:translateX(-50%);
+ z-index:4; display:flex; align-items:center; justify-content:center; gap:.65em;
+ width:max-content; max-width:calc(100vw - 12px); padding:.5em .85em;
+ border:1px solid #ab84ec80; border-radius:14px; background:#211730;
+ color:#f9f4ff; box-shadow:0 5px 18px #140d2b40; font-size:clamp(13px,1vw,16px);
+}
+#lab.room8 #lessonAudioStatus button {
+ flex:none; padding:.52em .75em; border-radius:9px; background:#473262;
+ line-height:1.2; color:#fff; font-weight:600;
+}
+#lab.room8 #lessonAudioStatus #retryLessonAudio {background:#ffdb86; color:#281643}
+#lab.room8 #lessonAudioStatus[hidden], #lab.room8 #lessonAudioStatus button[hidden] {display:none}
+@media(max-width:420px){
+ #lab.room8 #lessonAudioStatus {gap:.4em; padding:.4em .55em}
+}

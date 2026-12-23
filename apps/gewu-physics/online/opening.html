@@ -1,0 +1,43 @@
+<link rel="icon" href="ICON_SVG" type="image/svg+xml">
+<style>
+html.openingLesson {background:#1d153c}
+html.openingLesson::before,html.openingLesson::after{
+  position:fixed;inset:0;z-index:2147483646;display:grid;place-items:center;
+  pointer-events:none;content:"";background:radial-gradient(ellipse at 45% 26%,#4b3179,#17112f 85%)
+}
+html.openingLesson::after{
+  content:"格物课堂\A正在打开试卷…";white-space:pre;text-align:center;
+  font:600 16px/2.25 system-ui,sans-serif;letter-spacing:.12em;color:#ffdfa2;
+  padding-top:64px;background:transparent url("ICON_SVG") center calc(50% - 42px)/54px 54px no-repeat;
+  animation:showOpening .22s ease-out both .15s
+}
+@keyframes showOpening {from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){html.openingLesson::after{animation:none}}
+.onlineRetry{
+  position:absolute;z-index:8;inset:40% auto auto 50%;transform:translateX(-50%);
+  border:1px solid #cbbce9;border-radius:14px;background:#fffaf1;color:#48208e;
+  padding:10px 14px;font:600 14px/1.4 system-ui,sans-serif;white-space:nowrap
+}
+</style>
+<script>
+;(() => {
+  const previews = /*PREVIEWS*/{};
+  window.readQuestionLink = () => {
+    const m = location.hash.match(/^#q=(202[2-6])-(\d{1,2})$/);
+    return m && previews[m[1]+'_'+Number(m[2])] ? [+m[1], +m[2]] : null;
+  };
+  const target = window.openingQuestion = window.readQuestionLink();
+  const single = matchMedia('(max-aspect-ratio:10/9),(max-width:760px) and (orientation:portrait)').matches;
+  const keys = target ? [target.join('_')] : single ? ['2026_1'] : ['2026_1','2026_2'];
+  document.documentElement.classList.add('openingLesson');
+  window.addEventListener('load', () => document.documentElement.classList.remove('openingLesson'), {once:true});
+  for(const key of keys){
+    const hint = document.createElement('link');
+    hint.rel = 'preload';
+    hint.as = 'image';
+    hint.fetchPriority = 'high';
+    hint.href = previews[key];
+    document.head.append(hint);
+  }
+})();
+</script>

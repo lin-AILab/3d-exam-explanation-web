@@ -1,0 +1,137 @@
+/* All interactions are self-contained inside the player pane. */
+#lWidget .wg {
+  --wg-violet:#b99bf7; --wg-gold:#ffda83; --wg-cyan:#8becff;
+  --wg-border:#e0cfff29; --wg-space:clamp(12px,1.4vw,25px);
+  position:relative; display:flex; flex:1; flex-direction:column; min-width:0; min-height:0;
+  container:widget / inline-size; isolation:isolate; color:#f8f6ff;
+  background:radial-gradient(ellipse at 44% 24%,#48458550,transparent 80%),#18112c;
+  overflow:auto; overscroll-behavior:contain; scrollbar-width:thin; scrollbar-color:#9376b6 transparent;
+  font-size:clamp(15px,1.12vw,19px); line-height:1.58; overflow-wrap:anywhere;
+}
+.wg > * { flex-shrink:0 }
+#lWidget .wg-visual {container-type:size}
+.wg .wg-prompt {
+  margin:1.1em var(--wg-space) .55em; padding-left:.85em; border-left:3px solid var(--wg-gold);
+  text-align:left; color:#f9f5ff; line-height:1.54; font-weight:540;
+}
+.wg .wg-guide,.wg .wg-readings,.wg .wg-action,.wg .wg-param {
+  display:flex; align-items:center; gap:.68em; justify-content:space-between;
+}
+.wg .wg-guide {
+  margin:.42em var(--wg-space) .8em; font-size:.87em; color:#d8cce9;
+}
+.wg .wg-count {color:var(--wg-gold); font-variant-numeric:tabular-nums}
+.wg .wg-list {
+  display:grid; flex:0 0 auto; gap:.7em; margin-inline:var(--wg-space); padding-bottom:.8em;
+}
+#lWidget .wg-item {
+  position:relative; display:flex; gap:.78em; align-items:center; padding:.76em .95em; min-width:0;
+  background:linear-gradient(120deg,#c6a7ff12,#e8dcff05); color:#f4f0ff;
+  border:1px solid var(--wg-border); border-radius:13px; text-align:left; white-space:normal; line-height:1.6;
+}
+#lWidget button.wg-item:not(:disabled):hover {border-color:#b693f7a6}
+.wg .wg-copy {flex:1; min-width:0; overflow-wrap:anywhere}
+.wg .wg-index {
+  display:grid; place-items:center; flex:none; min-width:2em; height:2em; font-size:.92em;
+  color:#d5bdff; font-weight:650; background:#cabaef14; border-radius:8px;
+}
+#lWidget .wg-evidence .wg-item {align-items:baseline}
+.wg-evidence .wg-index {font-size:.81em; padding-inline:.65em; border-radius:20px}
+#lWidget .wg-item.wg-selected {border-color:var(--wg-violet); background:#aa78ff29}
+.wg-item.wg-selected .wg-index {background:#dabaff; color:#341957}
+#lWidget .wg-item.wg-right {border-color:#5ed7b2a6; background:#35867d2b; color:#c7ffe5}
+#lWidget .wg-item.wg-wrong {border-color:#f1998d9e; background:#90506332; color:#ffcaca}
+#lWidget .wg-item.wg-focus {box-shadow:inset 4px 0 var(--wg-gold)}
+.wg .wg-mark {font-weight:650; font-size:.87em; flex:none}
+.wg .wg-mark:empty {display:none}
+.wg .wg-shift {display:flex; align-items:center; gap:.4em}
+#lWidget .wg-shift button {
+  color:#fff; background:#cfbeff1a; font-size:1.08em; width:2em; height:2em; padding:0; border-radius:8px;
+}
+.wg .wg-action {
+  position:sticky; bottom:0; z-index:1; margin-top:auto; justify-content:flex-end;
+  background:#211733fa; border-top:1px solid var(--wg-border); padding:.72em var(--wg-space);
+}
+#lWidget .wg-reset,#lWidget .wg-check {
+  padding:.56em 1.2em; border-radius:10px; background:#ffffff0e; border:1px solid #d3bfff37;
+  color:#eee4ff; white-space:nowrap; font-size:.92em; min-height:2.45em; font-weight:530;
+}
+#lWidget .wg-check {color:#372144; background:linear-gradient(110deg,#ffedbd,#ffcd64); font-weight:680}
+#lWidget .wg-reset:not(:disabled):hover {border-color:#f4d098a8}
+.wg .wg-result {
+  margin:0 var(--wg-space) .85em; padding:.9em 1em; background:#331f3c; border-radius:12px;
+  color:#ffcac7; font-size:.94em;
+}
+.wg .wg-result.wg-pass {background:#1f2c39; color:#aff6d3}
+.wg .wg-result strong {display:inline-block; margin-right:1.1em}
+.wg .wg-why {margin-top:.44em; color:#f1e8ff}
+.wg .wg-stage {
+  flex:1 0 150px; position:relative; min-width:0; min-height:150px;
+  background:linear-gradient(90deg,#b69bf40e 1px,transparent 1px),linear-gradient(#b69bf40e 1px,transparent 1px);
+  background-size:32px 32px; background-position:center;
+}
+.wg-visual .wg-prompt {font-size:.96em; margin-block:.7em}
+#lWidget .wg-stage svg {
+  position:absolute; inset:0; width:100%; height:100%; padding:4px; box-sizing:border-box;
+  display:block; overflow:visible; user-select:none; font-family:inherit;
+}
+.wg .wg-stage .wg-clickable {cursor:crosshair; touch-action:pan-y}
+.wg .wg-stage text {font-family:inherit}
+.wg .wg-rule {stroke:#cabaff2e; stroke-width:1.2}
+.wg .wg-zero {stroke:#c9b6f3a6; stroke-width:2}
+.wg .wg-frame {fill:none; stroke:#d7c4ff93; stroke-width:1.7}
+.wg .wg-curve {stroke:#79def6; stroke-width:3.6; stroke-linejoin:round; fill:none}
+.wg .wg-project {stroke:var(--wg-gold); stroke-dasharray:6 6; stroke-width:1.7; fill:none}
+.wg .wg-axis-text {font-size:18px; fill:#d8ceee; font-variant-numeric:tabular-nums}
+.wg .wg-variable {font-size:21px; font-weight:600; fill:#f8f6ff}
+.wg .wg-label {
+  font-size:23px; font-weight:600; paint-order:stroke; stroke:#1a1332; stroke-width:5; stroke-linejoin:round;
+}
+.wg .wg-lit {filter:drop-shadow(0 0 5px #ffdd88b8)}
+.wg .wg-lit > :not(text) {stroke-width:4.35}
+.wg .wg-lit text {fill:var(--wg-gold)}
+.wg .wg-controls {
+  display:grid; gap:.18em; border-top:1px solid var(--wg-border);
+  background:linear-gradient(105deg,#271b40,#1c152e); padding:.68em var(--wg-space) .6em;
+  font-size:.95em; font-variant-numeric:tabular-nums;
+}
+.wg .wg-readings {flex-wrap:wrap; gap:.28em 1em; font-weight:560}
+.wg .wg-value {color:var(--wg-gold)}
+.wg .wg-dependent {color:var(--wg-cyan)}
+.wg .wg-dependent:empty {display:none}
+#lWidget .wg-controls .wg-reset {
+  font-size:max(12px,.86em); padding:.34em .85em; border-radius:8px; min-height:2.1em; margin-left:auto;
+}
+#lWidget .wg-range {
+  display:block; flex:1; width:100%; min-width:45px; height:26px; margin:0; padding:0;
+  accent-color:#ffd273; background:transparent; cursor:pointer;
+}
+#lWidget .wg-param .wg-range {accent-color:#aa86f3}
+.wg .wg-param span:first-child {font-size:.94em; color:#d6c2ff}
+.wg .wg-param span:last-child {min-width:3em; text-align:right}
+@container widget (max-width:440px) {
+  #lWidget .wg-item {gap:.5em; padding:.55em .68em; border-radius:10px; font-size:14px}
+  #lWidget .wg-item .wg-shift {gap:.27em}
+  #lWidget .wg-item .wg-shift button {min-width:32px; min-height:32px}
+  .wg .wg-guide {margin-block:.16em .46em}
+  .wg .wg-action {padding-block:.48em}
+  .wg .wg-list {gap:.42em}
+  .wg .wg-controls {font-size:13px; padding-block:.3em; gap:.08em}
+  .wg .wg-readings {column-gap:.6em}
+  .wg .wg-prompt {font-size:14px; margin-block:.56em}
+  #lWidget .wg-controls .wg-reset {padding-inline:.58em}
+}
+@container widget (max-height:295px) {
+  .wg .wg-prompt {font-size:13px; margin-block:.32em; line-height:1.36}
+  .wg .wg-stage {min-height:124px; flex-basis:124px}
+  .wg .wg-controls {padding-block:.2em; font-size:13px; gap:.08em}
+  #lWidget .wg-controls .wg-reset {min-height:24px; padding-block:.2em}
+  #lWidget .wg-controls .wg-range {height:23px}
+}
+@container widget (max-height:220px) {
+  .wg .wg-stage{min-height:75px;flex:1 0 75px}
+  .wg .wg-prompt{max-height:2.78em;overflow:auto;margin-block:3px}
+  #lWidget .wg-controls .wg-range{height:18px}
+  #lWidget .wg-controls .wg-reset{min-height:21px;font-size:11px}
+  .wg .wg-readings{font-size:12px}
+}

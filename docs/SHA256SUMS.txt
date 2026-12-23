@@ -1,0 +1,2 @@
+c5ba57862d6e090beabb5a852443ac5e5ba78ab166eb05f7617a7ea5574efd45  docs/exam-courseware.zip
+b2d91b316d683d31d7c2e8fd3f882ffb3061751ddebcd6fa167af23c8ddec2e7  examples/physics.html

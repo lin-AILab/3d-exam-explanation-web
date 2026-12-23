@@ -1,0 +1,64 @@
+#lab #bench #world {
+ isolation:isolate;
+ background:
+  radial-gradient(ellipse at 48% 40%,#3947863d 0%,#32387321 43%,transparent 76%),
+  radial-gradient(ellipse at 4% 1%,#8051cc1c 0%,transparent 60%),
+  linear-gradient(148deg,#21193f,#16122f 62%,#18122d);
+ box-shadow:inset 0 0 72px #07031d48;
+}
+#lab #simHead #readout.inMeter8,#lab #simHead #meterToggle8[hidden],#lab #simHead #headCue8[hidden],#world #meter8[hidden]{display:none!important}
+#lab #simHead #headCue8 {
+ min-width:0;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+ font-size:.96em;font-weight:500;text-align:center;color:#d8cff4
+}
+#lab #simHead #meterToggle8 {
+ display:inline-grid;place-items:center;flex:0 0 28px;min-width:28px;width:28px;
+ padding:0;min-height:28px;height:28px;border:1px solid transparent;border-radius:7px;
+ color:#d6cbf5;background:transparent
+}
+#lab #simHead #meterToggle8[aria-expanded=true] {background:#ffd47412;border-color:#ffc96542;color:#ffda87}
+#lab #simHead #meterToggle8:hover {background:#ffffff16;color:white}
+#world #meter8 {
+ position:absolute;z-index:3;box-sizing:border-box;
+ display:flex;flex-direction:column;
+ border:1px solid #c7b9ff3d;border-radius:12px;
+ background:linear-gradient(142deg,#3c3459e8,#201b3ce8);
+ box-shadow:inset 0 1px 0 #f8f4ff0a,0 4px 18px #08041f38;
+ backdrop-filter:blur(9px);color:#eee9ff;
+ font:500 13px/1.38 var(--ui,sans-serif);font-variant-numeric:tabular-nums;
+ overflow:hidden;user-select:none;
+}
+#world #meter8.moving8 {opacity:.82;border-color:#ffdb82;z-index:6}
+#world #meter8>div {
+ display:flex;flex:0 0 28px;align-items:center;gap:3px;
+ padding:1px 3px 1px 1px;border-bottom:1px solid #c9bbff24
+}
+#world #meter8 button {
+ display:flex;align-items:center;justify-content:center;
+ min-height:24px;height:24px;min-width:24px;padding:0 3px;border:0;
+ font:inherit;font-size:17px;border-radius:6px;color:#ded7fb;background:transparent
+}
+#world #meter8 button:hover {color:white;background:#ffffff12}
+#world #meter8 button.moveMeter8 {
+ flex:1;justify-content:flex-start;gap:6px;
+ cursor:grab;touch-action:none;font-size:12px;font-weight:600;letter-spacing:.04em
+}
+#world #meter8 button.moveMeter8:active{cursor:grabbing}
+#world #meter8 button.moveMeter8 svg{color:#bdb1e0;width:12px;height:18px}
+#world #meter8 output {
+ display:flex;align-items:safe center;flex:1;gap:4px;
+ min-width:0;min-height:0;padding:2px 9px;
+ font:600 14px/1.22 "Cambria Math",var(--ui,sans-serif);
+ color:#dce8ff;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin
+}
+#world #meter8 output span {min-width:0;flex:1;text-align:center;overflow-wrap:anywhere}
+#world #meter8 output span+span {border-left:1px solid #ede6ff24;padding-left:5px}
+#world #meter8 output .goldValue8 {color:#ffdb84;text-shadow:0 0 10px #ffa52738}
+#world #meter8:is(.column8,.mini8) output {flex-direction:column;align-items:stretch;gap:0;padding:4px 10px}
+#world #meter8:is(.column8,.mini8) output span {
+ display:flex;align-items:center;text-align:left;min-height:min-content
+}
+#world #meter8:is(.column8,.mini8) output span+span {
+ border:none;padding:2px 0 0;border-top:1px solid #ede6ff17
+}
+#world #meter8.mini8 output {font-size:13px}

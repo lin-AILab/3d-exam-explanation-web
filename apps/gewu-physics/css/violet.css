@@ -1,0 +1,34 @@
+body{background:#150e2c}
+#desk,#popup,#lab{
+ --accent:linear-gradient(118deg,#9d54f1 0%,#7132dc 47%,#4b25b1 100%);
+ --violet:#6c35d9;--gold:#ffda85;
+}
+#desk{
+ background:radial-gradient(ellipse at 0 2%,#8051d27d,transparent 43%),
+ radial-gradient(ellipse at 99% 78%,#7357e75e,transparent 44%),
+ radial-gradient(ellipse at 48% 0,#6442ac70,transparent 65%),
+ linear-gradient(145deg,#312155 0%,#241849 31%,#16112f 70%,#261548 100%);
+ overflow:hidden
+}
+#desk:before{background:radial-gradient(ellipse at 50% 60%,transparent 48%,#0d071c4f 100%);backdrop-filter:none;z-index:-2}
+#firmament{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
+#desk #book{box-shadow:0 2px #d5c6b0,0 4px 1px #f4e2c7,0 6px #c0ae96,0 8px 8px #0c052458,0 26px 56px #0c042e95,0 3px 42px #9a70ed21}
+#desk .dock,#desk .utils .round{background:linear-gradient(116deg,#fffdfffb 0%,#f5f1fff7 60%,#f7edfffa);border:1px solid #ffffffc9;box-shadow:0 5px 26px #13062f45,inset 0 1px #fff}
+#desk #years .chosen,#desk .dock #years button.chosen:hover{box-shadow:0 0 0 1px #e8cdff,inset 0 -2px #ffde89,0 2px 11px #6735cd55}
+#desk .turn{color:#f9f2ff;border:1px solid #e8d2ff7a;background:linear-gradient(140deg,#9d74d337,#32265065);box-shadow:0 5px 18px #11093530,inset 0 1px 1.5px #ffffff45;backdrop-filter:blur(8px)}
+#desk .turn:hover:not(:disabled){color:#ffe8a7;background:linear-gradient(146deg,#8156d1,#573988);border-color:#ffdf91;box-shadow:0 0 15px #ffc94939}
+#desk #dots button:before{background:#eee4ff75}
+#desk #dots .on:before{background:#ffdf8b;box-shadow:0 0 9px #ffc356a6}
+#desk #book button.enter{background:linear-gradient(112deg,#9950f2,#7734dc 56%,#5422af);box-shadow:0 0 0 1px #fdcb5d,inset 0 1px 3px #e6c8ff,0 0 14px #ffba4973,0 6px 14px #4b1c883d!important}
+#lab #labHead{background:linear-gradient(115deg,#352055,#562694 29%,#7732c6 68%,#4d298e)}
+#lab #boardBar{background:linear-gradient(116deg,#302047,#261938 60%,#34214b)}
+#lab #lesson #parts .current{background:linear-gradient(118deg,#eadcff,#f7efff 70%,#faf5ff)}
+#lab #lessonFooter #reset,#lab #play,#popup .primary{background:var(--accent)}
+#lab .vrow.staticStep{grid-template-columns:auto minmax(0,1fr) auto}
+#lab #goControl,#lab .s2jump{display:inline-flex;justify-content:center;align-items:center;gap:.45em;flex:1;border:1px solid #d0b0ff36;border-radius:8px;color:#f8eaff;background:linear-gradient(100deg,#58417657,#66379657);font-size:.93em;min-height:25px;padding:.23em .75em;white-space:nowrap;overflow:hidden}
+#lab #goControl:hover,#lab .s2jump:hover{background-color:#784f9a88;border-color:#ebcc84;color:#ffe7a3}
+#lab #goControl[hidden],#lab #slider[hidden],#lab #val[hidden],#lab .s2jump[hidden]{display:none!important}
+#lab .s2jump{width:100%;min-height:31px}
+#lab .s2panel [data-val]:disabled{opacity:.56;cursor:default}
+#lab .s2panel [hidden],#lab .s2chart[hidden]{display:none!important}
+#lab .vrow #goControl:focus-visible{outline:2px solid #ffcf69;outline-offset:1px}

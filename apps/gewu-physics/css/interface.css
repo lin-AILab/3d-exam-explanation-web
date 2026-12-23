@@ -1,0 +1,148 @@
+/* Quiet toolbar, consistent paper and chalk colours. */
+#desk.paperOne5 #stand{top:10%;bottom:7%;width:min(86vw,1000px);transform:translateX(-50%);overflow:auto;scrollbar-width:thin;scrollbar-color:#decaff60 transparent}
+#desk.paperOne5 #book{width:600px;transform:none;margin:0 auto 15px;zoom:clamp(.88,calc(100vw / 860px),1.35)!important}
+#desk.paperOne5 #book .page{background:#fffbf4}
+#desk.paperOne5 #book .page:after{opacity:.18}
+#deskActions5{position:absolute;left:1.8%;display:flex;align-items:center;gap:.45em;font-size:clamp(12px,1.55vh,16px)}
+#deskActions5 button{background:#2814458c;color:#f7edff;border:1px solid #d9c2ff60;border-radius:32px;min-height:36px;padding:0 1em;white-space:nowrap;backdrop-filter:blur(12px)}
+#deskActions5 #resume5{color:#ffe4a7;border-color:#fad58b88;background:#391966ad}
+#deskActions5 button:hover{background:#6f3ba6}
+#hover5{position:fixed;z-index:18;white-space:nowrap;padding:7px 13px;color:#f8f2ff;background:#2c1c47f5;font:13px/1.5 var(--ui);pointer-events:none;border:1px solid #ccb3f398;border-radius:10px;box-shadow:0 4px 22px #2413353b}
+#hover5 b{color:#ffdf89}
+#book .paperMark span{display:inline-grid;place-items:center;width:20px;height:20px;line-height:1;font-size:17px}
+#book .paperMark .s已掌握{color:#1a8665;transform:rotate(-10deg);font:bold 21px var(--kai)}
+#book .paperMark .s待复习{color:#c54141;transform:rotate(-12deg);border:2px solid #c34d45;border-radius:48% 55% 44% 52%}
+#book .paperMark .stGold{color:#b26c12;text-shadow:0 0 4px #ffd784;background:linear-gradient(#ffe8ab,#f2c261);font-size:13px;clip-path:polygon(8% 0,92% 0,92% 100%,50% 75%,8% 100%)}
+#book .hTurn{background:#f8efdf;box-shadow:0 7px 30px #33172a66,0 0 4px #4019284d}
+#book .hTurn:after{pointer-events:none;background:linear-gradient(96deg,#532e251f,transparent 12%,#fff6 37%,#6d4b3530 63%,#ffeab437 90%,#3a1d132b);background-size:160% 100%;animation:curl5 .43s ease-in-out}
+@keyframes curl5{from{background-position:0 0;opacity:.1}50%{opacity:1}to{background-position:100% 0;opacity:.2}}
+@media(max-width:1200px),(max-aspect-ratio:3/2){
+ #deskActions5 button span{display:none}
+ #deskActions5 button{width:36px;height:36px;padding:0}
+}
+@media(min-aspect-ratio:10/9) and (max-width:1120px){
+ #desk .dock{font-size:12px;gap:.55em}
+ #desk .dock .hIdentity small{display:none}
+ #desk .utils .round{width:33px;font-size:15px}
+ #desk .utils{gap:6px}
+}
+@media(max-aspect-ratio:10/9),(max-width:860px){
+ #deskActions5{bottom:-12px;transform:translateY(100%);left:4%}
+ #deskActions5 button{width:32px;min-height:32px;height:32px}
+ #desk .utils{right:4%;transform:translateY(100%);bottom:-12px;gap:6px}
+}
+#lab #labHead #learnPath{background:linear-gradient(119deg,#ffebbb,#ffcf68);box-shadow:0 0 16px #ffcb5d22;color:#422044;font-weight:650;border-radius:10px;gap:.4em}
+#lab #labHead #learnPath>svg{display:none}
+#lab #labHead #learnPath>span:last-child{display:inline-flex;width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-1px) rotate(45deg);margin-inline:2px 3px}
+#lab #labHead #learnPath>span:last-child svg{display:none}
+#popup.hHub #modalTitle .hHubTools button{width:auto;height:auto;min-height:34px;flex-shrink:0;margin:0;padding:7px 10px;white-space:nowrap;font-weight:600;border-radius:9px}
+#lab #labHead #teacher5.active{color:#ffe597;background:#3c1e68;border:1px solid #ffe69a88}
+#lab #more5,#lab #mini5{display:none}
+#lab .panehead{gap:6px}
+#lab .panehead button{white-space:nowrap;min-width:0;flex-shrink:0;font-size:1em;padding:.32em .52em;border-radius:8px}
+#lab .panehead #outline5{min-width:0;flex-shrink:1;background:#f2eaff;text-align:left;justify-content:flex-start;color:#6024a5}
+#current5{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#lab .panehead #hard5{margin-left:auto}
+#lab .panehead #hard5.active{background:#fff1d4;color:#9b5605}
+#lab #questions5:not(:empty){display:flex;gap:5px;flex-wrap:wrap;padding:1px 0 4px}
+#lab #questions5 button{border:1px solid #eae1f7;background:#fcfaff;color:#695979;border-radius:8px;min-height:2.1em;font-size:.98em;padding:.24em .9em}
+#lab #questions5 button.active{background:linear-gradient(110deg,#8940db,#5622bc);color:#fff;box-shadow:inset 0 -2px 0 #ffd47c}
+#lab #parts button b{color:#755c97;font-variant-numeric:tabular-nums}
+#lab #parts button span:first-of-type{min-width:0;overflow:hidden;text-overflow:ellipsis}
+#lab #parts .current small{color:#724005}
+#lab #bench #compareDirect5{margin-left:auto;border:1px solid #b690ed61;background:#6f419142;color:#ffe096;font-size:.93em;padding:.32em .7em;border-radius:7px}
+#lab #bench #compareDirect5:hover{background:#804aad}
+#lab #bench #compareDirect5+#tools{margin-left:0}
+@container bench (width < 570px){
+ #lab #bench #compareDirect5{display:none}
+ #lab #bench #compareDirect5+#tools{margin-left:auto}
+}
+#lab #board .step.active.spokenMath .eqn [data-match5],#lab #board .step.active .words .variable5{color:#9aebff}
+#lab #abstract .match5{background:#e0f0ff;color:#27589d;border-radius:3px;box-shadow:0 0 0 2px #e0f0ff}
+#lab #board .step .words .idea5{color:#a6f0c8}
+#lab #board .step .words .fact5{color:#a1e2ff}
+#lab #board .step .words .warn5{color:#ffada2;font-weight:600}
+#lab #board .step.active .words :is(.first5,.last5,.mid5){position:relative}
+#lab #board .step.active .words :is(.first5,.last5,.mid5):before{content:'';pointer-events:none;position:absolute;inset:-.01em -.02em -.01em -.02em;border-block:1.4px solid #8de2f999}
+#lab #board .step.active .words .first5:before{border-left:1.4px solid #8de2f999;border-radius:60% 0 0 50%;left:-.16em}
+#lab #board .step.active .words .last5:before{border-right:1.4px solid #8de2f999;border-radius:0 60% 50% 0;right:-.16em}
+#lab #board .step.active.spokenMath .eqn .ckRow:last-child .ckCell:last-child{position:relative}
+#lab #board .step.active.spokenMath:not(.result5) .eqn .ckRow:last-child .ckCell:last-child:after{content:'';position:absolute;bottom:.015em;left:1%;right:1%;border-radius:50%;border-bottom:2px solid #ffd586a6;transform:rotate(-.7deg)}
+#lab #board .step.result5 .eqn .ckRow:last-child .ckCell:last-child{border-radius:6px;box-shadow:0 0 0 1px #ffd176a6,0 0 10px #f9bf4821;background:#f9c75609}
+#lab #board .step b[data-part]:after{content:attr(data-part);float:right;font:.64em/1.8 var(--ui);color:#9aeac5}
+#lab #board .step.marked5 b:before{content:'★ ';color:#ffd776}
+#lab #board #recap5{display:block;padding:10px 12px;border:1px solid #ffe39e50;background:#ffe4ab0d;color:#fff8ed;text-align:left;border-radius:12px;line-height:1.6;width:100%;margin-top:9px;font-size:1.05em}
+#recap5 b{color:#ffafa5;margin-right:8px}
+#recap5 strong{display:block;color:#ffde89;font-size:.94em}
+#lab #bench #duration5{display:grid;justify-items:center;color:#f9f4ff;gap:1px;white-space:nowrap;padding:1px 3px;font-size:.94em}
+#lab #bench #duration5 #time{margin:0;line-height:1.12;color:#f8efff}
+#lab #left5{font-size:.82em;color:#ffda8e;font-variant-numeric:tabular-nums;line-height:1.08}
+#lab.awaiting5 :is(#board,#world,#caption,#parts,#readout){visibility:hidden}
+#lab.teacher5 #labHead :is(#master,#bookmark,#review5,#settings,#layout,#script){display:none}
+#lab.teacher5 #caption{font-size:1.26em}
+#lab.teacher5 #captionRow{min-height:3em}
+#lab.teacher5 #simHead #readout{font-size:1.16em}
+#lab.teacher5 #labHead #teacher5{display:flex}
+#lab.teacher5 #board .step.active{border-color:#fada8f88;box-shadow:inset 3px 0 #ffd782}
+@media(max-width:1200px){
+ #lab #labHead button{padding-inline:.45em}
+ #lab #labHead #more5{display:flex}
+ #lab #labHead :is(#forecast,#bookmark,#script){display:none}
+}
+@media(max-width:920px),(max-aspect-ratio:10/9){
+ #lab #labHead .lhRight :is(#master,#bookmark,#labFull,#settings,#ink,#teacher5),#lab #labHead .lhLeft :is(#review5,#forecast,#script){display:none}
+ #lab #labHead #more5{display:flex}
+ #lab #labHead .lhLeft,#lab #labHead .lhRight{gap:1px}
+ #lab #labHead :is(.lhLeft,.lhRight)>button:not(#brandBack){min-width:41px;min-height:41px;justify-content:center;padding:5px}
+ #lab #labHead button#learnPath:not(#brandBack):not(#labPopup button){font-size:12px;gap:4px;min-height:34px;padding:5px 10px}
+ #lab #labHead #learnPath>span:first-of-type{font-size:12px;line-height:1.3;white-space:nowrap}
+ #lab #labHead #learnPath>span:last-child svg{font-size:12px}
+ #lab.duet #mini5{display:flex;justify-content:space-evenly;align-items:center;flex:0 0 auto;padding:0 0 env(safe-area-inset-bottom);background:#251639;color:#f4eaff;z-index:2}
+ #lab.duet #mini5 button{flex:1;flex-direction:column;gap:3px;min-height:50px;font-size:11.5px;font-weight:600;line-height:1.15}
+ #lab.duet #mini5 button svg{font-size:15px;color:#e6cbff}
+ #lab.duet #mini5 #miniMap5 svg,#lab.duet #mini5 #miniNext5 svg{color:#ffdb8b}
+ #lab.duet #labHead{background:linear-gradient(114deg,#371661,#6428ad);flex:0 0 46px}
+ #lab.duet #labGrid{background:#1a112a}
+ #lab.duet #lesson{background:#2b1940;border:1px solid #6e508b;box-shadow:none;padding:0;border-radius:12px}
+ #lab.duet #boardBar #compactTitle{font-size:0}
+ #lab.duet #boardBar #compactTitle svg{font-size:15px}
+ #lab.duet #boardBar #compactTitle:after{content:attr(data-qnum);font-size:12px}
+ #lab.duet #chalkView.trim5{mask-image:linear-gradient(to bottom,transparent var(--top5),black calc(var(--top5) + 3px))}
+ #lab.duet #lesson #board{border-width:1px}
+ #lab.duet #board .step b[data-part]:after{display:none}
+ #lab.duet #bench #duration5{font-size:12px}
+ #lab.duet #bench .playrow{gap:3px}
+ #lab.duet #bench #duration5 #left5{font-size:10px}
+ #lab.duet #board .step .words{line-height:1.48}
+}
+@media(max-width:560px){
+ #popup.hHub #modalTitle .hHubTools button{min-height:34px;padding:5px 8px;font-size:12px}
+ #popup.hHub #modalTitle{gap:6px}
+ #popup.hHub #modalTitle .hHubTools svg{display:none}
+}
+@media(max-width:345px){
+ #popup.hHub #modalTitle .hHubTools button{padding-inline:5px}
+}
+@media(max-aspect-ratio:10/9) and (min-height:790px){
+ #desk #deskActions5 button{width:auto;padding:0 12px;font-size:12px}
+ #desk #deskActions5 button span{display:inline}
+}
+@media(max-aspect-ratio:10/9) and (max-height:789px){
+ #desk #deskActions5{left:50%;transform:translate(-50%,100%);bottom:-6px}
+ #desk #deskActions5 button{background:#34204eee}
+ #desk #stand{top:55%}
+}
+@media(max-width:390px){
+ #lab #labHead #brandBack svg{display:none}
+ #lab.duet #boardBar #compactTitle svg{display:none}
+}
+@media(max-width:355px){
+ #lab #labHead :is(.lhLeft,.lhRight)>button:not(#brandBack){min-width:35px}
+ #lab #labHead #learnPath>span:last-child{display:none}
+ #lab #labHead #brandBack{font-size:13px}
+ #lab.duet #bench #duration5 #left5{display:none}
+}
+@media(max-height:520px) and (orientation:landscape){
+ #lab.duet #mini5{display:none}
+ #lab.duet #labHead{flex-basis:37px}
+}

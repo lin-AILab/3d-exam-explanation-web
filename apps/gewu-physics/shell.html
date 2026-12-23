@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>格物课堂 · 广东高考物理逐题精讲</title>
+<style>/*STYLE*/</style></head>
+<body>
+<div id="desk">
+  <header class="head"><nav class="dock">
+   <strong><span data-ic="atom"></span>格物课堂</strong><i></i><b>广东卷</b><div id="years"></div><i></i>
+   <button id="menu"><span data-ic="grid"></span>选题</button>
+  </nav>
+  <div class="utils"><button id="zoom" class="round" title="放大试卷" aria-label="放大试卷" data-ic="zoom"></button><button id="full" class="round" title="全屏" aria-label="切换全屏" data-ic="full"></button></div>
+  </header>
+  <div id="stand"><div id="book"></div></div>
+  <button id="prev" class="turn" title="上一页 ←" aria-label="上一页" data-ic="left"></button><button id="next" class="turn" title="下一页 →" aria-label="下一页" data-ic="right"></button>
+  <div id="dots"></div>
+</div>
+<section id="lab" class="room8" hidden>
+ <div id="labHead">
+  <div class="lhLeft">
+   <button id="brandBack" title="放回试卷" data-ui="atom">格物课堂</button><i></i>
+   <button id="pick" data-ui="grid" title="选题"><span id="breadcrumb8">选题</span></button>
+   <button id="forecast" data-ui="bulb" hidden>先预测</button>
+   <button id="script" data-ui="homeList" hidden>讲稿</button>
+  </div>
+  <button id="learnPath" data-ui="bulb" title="选择学习方式"><span>连续精讲</span><span data-ui="down"></span></button>
+  <div class="lhRight">
+   <button id="master" data-ui="check" hidden>标记掌握</button>
+   <button id="bookmark" title="收藏本题" data-ui="star"></button>
+   <button id="ink" data-ui="pen">批注</button>
+   <button id="settings" data-ui="type" hidden>字号</button>
+   <button id="layout" data-ui="layout" title="布局">布局</button>
+   <button id="teacher5" data-ui="board">教师模式</button>
+   <button id="zen8" data-ui="zen8" title="课堂专注"></button>
+   <button id="more5" data-ui="dots8" title="更多课堂工具"></button>
+   <button id="labFull" class="icOnly" title="全屏" data-ui="full"></button>
+  </div>
+  <div id="labPopup" hidden></div>
+ </div>
+ <div id="labGrid">
+  <main id="bench">
+    <div id="simHead"><button id="exitZen8" hidden data-ui="shrink">退出专注</button><b><i></i>互动实验</b><div id="readout"></div><button id="followScene" title="恢复原题演示" data-ui="reset" hidden>跟随讲解</button><button id="face" title="切换正视和立体视角"></button><button id="bigExperiment8" data-ui="full" title="放大实验"></button></div>
+    <div id="world"><canvas id="stage" aria-label="物理实验。拖动物体或旋转场景，滚轮缩放。"></canvas></div>
+    <div id="simControls">
+     <div class="vrow"><label for="slider" id="variable"></label><input type="range" id="slider"><output id="val"></output><button id="restore" data-ui="reset" title="恢复演示参数"></button></div>
+     <div class="flagrow"><div id="flags"></div><button id="compareDirect5" data-ui="layout">同屏对比</button><button id="tools" data-ui="sliders">实验工具</button></div>
+    </div>
+  </main>
+  <div id="divider" role="separator" aria-label="左右分栏，双击恢复默认宽度" aria-orientation="vertical" tabindex="0"><i></i></div>
+  <aside id="lesson">
+    <div class="topicRow">
+     <span id="qnum"></span>
+     <div class="heading"><h1 id="topic"></h1><div class="brief"><span id="qid"></span><span id="subject8"></span></div></div>
+     <span id="score"></span><button id="focusOrig" data-ui="zoom" title="查看完整原题">原题</button>
+    </div>
+    <section class="question" id="paperPane">
+     <div class="panehead"><button id="originalTab">原题</button><button id="summaryTab">题目要点</button><span class="spacer"></span><button id="hard5" title="标记本步疑难" data-ui="bulb">疑难</button><button id="viewOrig" data-ui="zoom">放大原题</button><button id="fold" title="收起题目" data-ui="up" aria-expanded="true"></button></div>
+     <div id="questionScroll">
+       <div id="questionText"></div>
+       <div id="abstract"></div>
+       <div id="parts" hidden></div>
+     </div>
+     <div id="partRail8"><div id="questions5"></div><button id="outline5" title="打开分问目录" data-ui="homeList">分问目录</button></div>
+    </section>
+    <div id="heightBar" role="separator" aria-label="调整题目与板书高度，双击复位" tabindex="0"></div>
+    <section id="board" aria-label="解题板书">
+     <div id="boardBar">
+      <button id="follow" hidden data-ui="down">回到当前</button>
+      <button id="allNotes" title="查看整题板书，点击任一段回听" data-ui="board">解题板书</button>
+      <button id="compactTitle" title="查看完整原题"></button>
+      <div class="boardNav">
+       <button id="miniPlay" data-ui="play" title="继续讲解"></button>
+       <button id="compactStep" title="重听本段"></button>
+      </div>
+      <span id="current5" hidden></span>
+      <label id="modeWrap"><select id="boardMode" aria-label="板书显示方式">
+       <option value="quick" selected>逐字书写</option><option value="instant">整段即显</option><option value="all">整题展开</option>
+      </select><span data-ui="down" aria-hidden="true"></span></label>
+      <button type="button" id="writeRateButton" title="调整书写速度" aria-expanded="false" aria-haspopup="dialog" aria-controls="writeRatePanel" data-ui="pen"><span class="rateName">笔速</span><span id="writeRateShort">1×</span></button>
+      <button type="button" id="dwellButton" title="设置板书停留时间" aria-expanded="false" aria-haspopup="dialog" aria-controls="dwellPanel" data-ui="homeClock"><span class="rateName">停留</span><span id="dwellShort">5秒</span></button>
+      <button id="review5" data-ui="homeCard" title="课堂笔记">笔记</button>
+      <button id="gear8" data-ui="gear8" title="板书设置"></button>
+      <button id="expandBoard" data-ui="full" title="放大板书" aria-pressed="false"></button>
+     </div>
+     <div id="chalkView"><div id="chalk"></div><button id="reveal" hidden></button><button id="recap5" hidden></button></div>
+    </section>
+    <footer id="lessonFooter" hidden><button id="back" title="放回试卷" data-ui="back">放回试卷</button><button id="reset" data-ui="reset">重置</button></footer>
+  </aside>
+  <div id="mobileBar8" role="separator" aria-label="调整实验与板书高度" aria-orientation="horizontal" tabindex="0"></div>
+  <section id="console" aria-label="讲解播放器">
+   <div id="captionRow"><button id="cue" title="从这一小节重新播放"></button><div id="caption"></div></div>
+   <div id="chapters8" aria-label="讲解章节"></div>
+   <div class="scrub"><input id="seek" type="range" min="0" max="10000" step="1" value="0" aria-label="讲解进度"><div id="marks"></div><div id="scrubHint" hidden></div></div>
+   <div class="playrow">
+    <div class="transport8">
+     <button id="replayLine" data-ui="repeat" title="重听刚才这句话"></button>
+     <button id="miniPrev" data-ui="prevFrame" title="上一段板书 · Alt + ←"></button>
+     <button id="play" title="暂停讲解" data-ui="pause"></button>
+     <button id="miniNext" data-ui="nextFrame" title="下一段板书 · Alt + →"></button>
+     <button id="repeat" data-ui="loop" title="循环本步"></button>
+     <button id="hold" data-ui="hold" title="每步结束后手动继续，优先于定时停留"></button>
+    </div>
+    <button id="duration5" title="查看实际用时"><span id="time"></span><small id="left5"></small></button>
+    <div id="dwellStatus" hidden>
+     <button id="dwellPause" type="button" title="暂停倒计时"><span id="dwellRing"></span><span id="dwellState">板书阅读中</span><span id="dwellLeft" role="timer"></span></button>
+     <button id="dwellSkip" type="button" title="跳过剩余停留时间"><span id="dwellNext">下一步</span><span data-ui="right" aria-hidden="true"></span></button>
+    </div>
+    <span class="spacer"></span>
+    <div class="transport8 opts8">
+     <button id="minus" title="后退一帧" data-ui="left"></button><button id="plus" title="前进一帧" data-ui="right"></button>
+     <select id="speed" aria-label="讲解速度" title="讲解倍速 · 保留笔速设置"><option value=".1">0.1×</option><option value=".25">0.25×</option><option value=".5">0.5×</option><option value=".75">0.75×</option><option value="1" selected>1.0×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2.0×</option></select>
+     <button id="cc" title="讲解字幕">CC</button><button id="audio" title="语音讲解" data-ui="sound"></button>
+     <button id="playerPref8" data-ui="gear8" title="播放与板书设置"></button>
+    </div>
+    <div class="questionNav8"><button id="prior" data-ui="left">上一题</button><button id="later">下一题</button></div>
+   </div>
+  </section>
+ </div>
+ <button id="smart8" hidden>布局偏好</button><button id="how8" hidden>帮助与快捷键</button>
+ <nav id="mini5" aria-label="课堂快捷操作"><button id="orig5" data-ui="zoom">原题</button><button id="miniMap5" data-ui="homeList">分问</button><button id="tools5" data-ui="sliders">实验</button><button id="miniNote5" data-ui="homeCard">笔记</button><button id="miniNext5" data-ui="right">下题</button></nav>
+ <div id="writeRatePanel" class="timingPanel" role="dialog" aria-labelledby="writeRateLabel" hidden>
+  <div class="rateHeading">
+   <label id="writeRateLabel" for="writeRate">书写速度</label>
+   <output id="writeRateValue" for="writeRate">1×</output>
+   <button type="button" id="writeRateClose" title="关闭书写速度设置" aria-label="关闭书写速度设置">×</button>
+  </div>
+  <div class="rateTrack"><span>0.25×</span><input id="writeRate" type="range" min="0.25" max="3" step="0.05" value="1" aria-describedby="writeRateHelp"><span>3×</span></div>
+  <div class="ratePresets" role="group" aria-label="常用书写速度">
+   <button type="button" data-write-rate="0.5">0.5×</button>
+   <button type="button" data-write-rate="1" title="恢复默认书写速度">1×</button>
+   <button type="button" data-write-rate="1.5">1.5×</button>
+   <button type="button" data-write-rate="2">2×</button>
+  </div>
+  <button type="button" id="writeSample" aria-label="重新试写" title="重新试写"><span id="writeSampleText" aria-hidden="true"></span><span data-ui="reset" aria-hidden="true">试写</span></button>
+  <div id="writeRateHelp">笔速独立保存。时间不足时，本段会自动加快书写。</div>
+ </div>
+ <div id="dwellPanel" class="timingPanel" role="dialog" aria-labelledby="dwellLabel" hidden>
+  <div class="rateHeading">
+   <label id="dwellLabel" for="dwellTime">板书停留时间</label>
+   <output id="dwellValue" for="dwellTime">5 秒</output>
+   <button type="button" id="dwellClose" title="关闭停留设置" aria-label="关闭停留设置">×</button>
+  </div>
+  <div class="dwellScope" role="group" aria-label="设置范围">
+   <button type="button" id="dwellGlobal">通用设置</button>
+   <button type="button" id="dwellLocal">仅本步</button>
+  </div>
+  <div class="rateTrack"><span>0秒</span><input id="dwellTime" type="range" min="0" max="30" step="0.5" value="5" aria-describedby="dwellHelp"><span>30秒</span></div>
+  <div class="ratePresets" role="group" aria-label="常用停留时间">
+   <button type="button" data-dwell="0">关闭</button>
+   <button type="button" data-dwell="3">3 秒</button>
+   <button type="button" data-dwell="5">5 秒</button>
+   <button type="button" data-dwell="10">10 秒</button>
+  </div>
+  <div id="dwellHelp">每步讲完后，语音和实验一起暂停。停留时间不受讲解倍速影响。</div>
+  <button type="button" id="dwellReset" hidden>恢复通用设置</button>
+ </div>
+ <audio id="track" preload="auto"></audio>
+</section>
+
+<dialog id="popup"><div id="modalTitle"></div><div id="modalBody"></div><div id="modalFoot"></div></dialog>
+<div id="toast"></div>
+<!--AUDIO--><script>const papers=/*DATA*/;
+const models={}; function model(y,n,name,min,max,step,def,unit,draw){models[y+'_'+n]={name,min,max,step,def,unit,draw}}
+/*MODELS*/
+/*ENGINE*/
+/*MAIN*/
+</script></body></html>

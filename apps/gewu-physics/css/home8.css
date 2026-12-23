@@ -1,0 +1,219 @@
+/* An open paper stays central. Motion is confined to the sky behind it. */
+#desk{overflow:hidden}
+#desk #firmament{transform:translate(var(--parallax-x,0px),var(--parallax-y,0px)) scale(1.027);transition:transform .8s cubic-bezier(.16,.62,.36,1);opacity:.9}
+#desk #stand{top:51.7%}
+#desk #book{
+ transform:perspective(1680px) rotateX(6.25deg);
+ box-shadow:0 1px #efe3cf,0 2px #c4b49a,0 3px #f5e7cf,0 4px #c8b9a4,0 6px #ecdec8,0 7px #a6947d,0 10px 12px #10082452,0 28px 55px #10062a91;
+ border-radius:3px 3px 6px 5px
+}
+#desk #book .page{
+ background-color:#fffbf3;
+ background-image:radial-gradient(ellipse at 55% 27%,#fff9,transparent 76%),linear-gradient(180deg,#ffefe65e,transparent 49%,#d4bc9224),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.79' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath d='M0 0H160V160H0Z' opacity='.042' filter='url(%23n)'/%3E%3C/svg%3E")
+}
+#desk #book .page:first-child{border-radius:3px 0 0 5px}
+#desk #book .page:nth-child(2){border-radius:0 3px 5px 0}
+#desk #book .page::after{
+ background:linear-gradient(90deg,#49231144,rgba(103,64,26,.15) 1.25%,#70411e09 4.8%,transparent 8.7%,transparent 92%,#76411b07 98%,#76411b12),linear-gradient(179deg,#b8503107,transparent 46%,#8154260e)
+}
+#desk #book .qblock::before{transition:background-color .2s,box-shadow .2s,border-color .2s}
+#desk #book .qblock:is(.hi,:hover,:focus-visible)::before{
+ background:linear-gradient(143deg,#843afb1f,#7034dc09 80%);border:2px solid #7133dc;box-shadow:0 3px 15px 1px #6735ca27,inset 0 0 25px #8137d70a
+}
+#desk #book button.enter{background:linear-gradient(111deg,#9557f1,#7434d9 52%,#5724b3);border-color:#fff3ba;box-shadow:0 0 0 1px #ffcf6a,inset 0 1px 3px #ebcdff,0 0 12px #ffb9406b,0 4px 10px #3d187731!important}
+#desk #book button.enter:is(:hover,:focus-visible){box-shadow:0 0 0 1px #ffc454,inset 0 1px 5px #fff4cc99,0 0 21px #ffb6369c,0 4px 11px #3d187745!important}
+#desk #book .hTurn{animation:lift8 .43s ease-in-out}
+@keyframes lift8{0%,100%{box-shadow:0 10px 20px #31173221}55%{box-shadow:0 22px 46px #31173270}}
+#desk.paperOne5 #stand{top:max(10%,66px)}
+#desk.paperOne5 #book{transform:none}
+#desk.paperOne5 #book .page:after{opacity:.15}
+#desk #hover5{display:grid;gap:5px;width:168px;padding:12px 10px;background:linear-gradient(125deg,#281942f5,#24163dfa);border-color:#c89fff5c;border-radius:13px;box-shadow:0 6px 20px #0e03283b;white-space:normal;line-height:1.5}
+#desk #hover5 strong{color:#ffe39e;font-size:14px}
+#desk #hover5 span{display:flex;align-items:center;gap:4px;font-size:12px}
+#desk #hover5 span:last-child{color:#e3d6ff}
+#desk #hover5.compact8{padding:5px 13px;width:max-content;border-radius:25px}
+#desk #hover5[hidden]{display:none}
+#desk .head button:focus-visible,#popup.hHub button:focus-visible{outline:2px solid #7540d8;outline-offset:1px}
+#desk .head .utils .round{color:#563385}
+#desk #years{font-variant-numeric:tabular-nums}
+#desk #dots button:hover:before{background:#f9e6b3}
+@media (aspect-ratio > 10/9) {
+ #desk .head{
+  width:max-content;max-width:98vw;margin-inline:auto;top:1.8%;height:clamp(43px,6vh,61px);gap:7px;padding:3px 8px 3px 13px;
+  border-radius:40px;background:linear-gradient(112deg,#fffefa,#faf7ff 47%,#f4edff);border:1px solid #ffffffbf;
+  box-shadow:0 4px 24px #13072c3b,0 1px 2px #0c051638,inset 0 1px #fff
+ }
+ #desk .head .dock{background:none;box-shadow:none;border:0;padding:0;backdrop-filter:none;height:100%}
+ #desk .head .utils,#desk .head #deskActions5{position:static;display:flex;transform:none;gap:3px;padding-left:7px;border-left:1px solid #e2d7f0}
+ #desk .head #deskActions5{order:1}
+ #desk .head .utils{order:2}
+ #desk .head .utils .round,#desk .head #deskActions5 button{border:none;box-shadow:none;backdrop-filter:none;background:none;color:#503079;height:clamp(30px,4vh,40px);min-height:0;min-width:0}
+ #desk .head .utils .round{width:clamp(30px,4vh,40px);font-size:clamp(15px,1.85vh,20px)}
+ #desk .head #deskActions5 button{padding:0 .52em;font-weight:600}
+ #desk .head #deskActions5 #resume5{background:#eee4ff;color:#5f26b3}
+ #desk .head .utils .round:hover,#desk .head #deskActions5 button:hover{background:#ebdefe;color:#5823bc}
+ #desk .head #years .chosen{background:linear-gradient(110deg,#9456f1,#7135d8 66%,#5924b1);box-shadow:inset 0 -2px #ffdc89,0 2px 8px #6633be33}
+}
+@media (aspect-ratio > 10/9) and (max-width:1130px), (aspect-ratio > 10/9) and (max-height:610px){
+ #desk .head #deskActions5 button span{display:none}
+ #desk .head #deskActions5 button{width:32px;padding:0}
+}
+@media (aspect-ratio > 10/9) and (max-width:875px){
+ #desk .head{gap:3px;padding-inline:8px 4px}
+ #desk .head .dock{gap:.39em}
+ #desk .head .utils,#desk .head #deskActions5{gap:0;padding-left:3px}
+ #desk .head #years button{padding:0 .43em}
+ #desk .head #deskActions5 button,#desk .head .utils .round{width:28px}
+}
+@media (aspect-ratio > 10/9) and (max-width:690px){
+ #desk .head .dock i,#desk .head #hLearn{display:none}
+ #desk .head .dock strong span.hIdentity{display:none}
+ #desk .head #hExamButton{padding-inline:.4em}
+}
+@media (aspect-ratio > 10/9) and (max-height:590px){
+ #desk .head{height:35px;top:1.1%}
+ #desk #stand{top:51.2%}
+ #desk.paperOne5 #stand{top:46px}
+}
+@media (max-aspect-ratio:10/9){
+ #desk #book{transform:perspective(1800px) rotateX(3deg)}
+ #desk #book .page::after{opacity:.14}
+ #desk #stand{top:calc(50% + 39px)}
+ #desk .head #deskActions5{bottom:-8px;left:2%;gap:7px}
+ #desk .head #deskActions5 button{width:auto;min-height:31px;height:31px;font-size:12px;padding:0 .9em}
+ #desk .head #deskActions5 button span{display:inline}
+ #desk .head .utils .round{background:#efe7ff}
+ #desk .head .dock .hIdentity small{letter-spacing:.01em}
+}
+
+/* The navigation, search and actions stay visible while the result list scrolls. */
+#popup.hHub[open]{
+ display:grid;grid-template-columns:176px minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) auto;
+ width:min(995px,95vw);height:min(748px,92dvh);max-height:96dvh;padding:0;gap:0;overflow:hidden;
+ color:#29203e;background:#fff;border-radius:23px;box-shadow:0 20px 85px #1e0c473d;
+ --edge:#e5dfee;--muted:#716980;--blue:#6530ba;--accent:linear-gradient(118deg,#8945e3,#5724b3)
+}
+#popup.hHub #modalTitle{grid-area:1/1/2/-1;padding:15px 21px;gap:16px;border-bottom:1px solid #e7e0ef;background:linear-gradient(110deg,#fcfbff,#f7f2ff)}
+#popup.hHub #modalTitle .hLogo{font-size:19px;color:#6731bc}
+#popup.hHub #modalTitle .hCenter8{border-left:1px solid #d9cbe8;padding-left:17px;white-space:nowrap}
+#popup.hHub #modalTitle .hSub{color:#736684}
+#popup.hHub #modalTitle #close{margin-left:auto;background:#ede5fb;color:#51278e}
+#popup.hHub .hTabs{
+ position:relative;grid-area:2/1/-1/2;flex-direction:column;align-items:stretch;overflow:auto;scrollbar-width:thin;
+ gap:4px;margin:0;padding:16px 11px;border-radius:0;border-right:1px solid #e8e2f0;background:#f9f7fe
+}
+#popup.hHub .hTabs .hHubTools{margin:auto 0 0;flex-direction:column;align-items:stretch;gap:3px;border-top:1px solid #e6ddf1;padding-top:8px}
+#popup.hHub .hTabs button{
+ flex:none;justify-content:flex-start;gap:10px;min-height:42px;padding:8px 12px;
+ border-radius:10px;font-size:15px;font-weight:550;line-height:1.3;color:#554866;background:none;white-space:nowrap
+}
+#popup.hHub .hTabs button:hover{background:#f1eafb;color:#5521b8}
+#popup.hHub .hTabs button[aria-pressed=true]{background:var(--accent);color:white;box-shadow:0 2px 6px #5b25ad1a}
+#popup.hHub .hTabs button[aria-pressed=true] svg{color:#ffe096}
+#popup.hHub .hTabs button small{margin-left:auto;font-size:12px;font-weight:500;font-variant-numeric:tabular-nums}
+#popup.hHub .hFilters{grid-area:2/2/3/-1;display:grid;grid-template-columns:minmax(0,1fr) 108px 141px 116px;gap:8px;padding:17px 21px 7px;margin:0}
+#popup.hHub .hFilters select,#popup.hHub .hFilters label{height:39px;color:#423657;border-color:#ded6e9;min-width:0;padding-inline:9px;border-radius:10px}
+#popup.hHub .hFilters select{width:100%;font-size:14px}
+#popup.hHub .hFilters input{color:inherit;font:inherit}
+#popup.hHub .hFilters label:focus-within,#popup.hHub .hFilters select:focus-visible{outline:none;border-color:#8b51de;box-shadow:0 0 0 2px #a572f22b}
+#popup.hHub #modalBody{grid-area:3/2/4/-1;min-width:0;min-height:0;padding:10px 21px 14px;overflow:auto;scrollbar-color:#d6c6e9 transparent}
+#popup.hHub #hCount{margin:0 0 9px;font-size:13px;line-height:1.6;color:#6f647d}
+#popup.hHub .hList{grid-template-columns:minmax(0,1fr);gap:2px;padding:0}
+#popup.hHub .hEntry8{min-width:0;border-bottom:1px solid #f0ebf5}
+#popup.hHub .hListRow{border-radius:10px;border:1px solid transparent}
+#popup.hHub .hListRow.hCurrent{background:#f8f4ff;border-color:#eadfff}
+#popup.hHub .hListRow:hover,#popup.hHub .hListRow:focus-within{background:#f5f0ff;border-color:#e4d6fb}
+#popup.hHub .hListRow button[data-open]{display:grid;grid-template-columns:31px minmax(0,1fr) 86px 50px 68px;padding:10px 3px 10px 12px;gap:8px;align-items:center;font-size:15px;color:#302444;overflow-wrap:anywhere}
+#popup.hHub .hListRow button[data-open]:hover{color:#5e25b9}
+#popup.hHub .hListRow b{font:650 17px/1.3 var(--ui);font-variant-numeric:tabular-nums;color:#6c38b7}
+#popup.hHub .hListRow small,#popup.hHub .hMeta8,#popup.hHub .hMarks8{color:#695c79;font-size:13px;font-weight:400}
+#popup.hHub .hListRow .hScore8{display:none}
+#popup.hHub .hListRow [data-star]{flex:none;width:41px;min-height:42px}
+#popup.hHub .hReview8{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;margin:0 8px 10px 52px;min-width:0}
+#popup.hHub .hReview8 button{font-size:13px;padding:6px 10px;min-height:32px;background:#f2ebfd;border-radius:9px;white-space:normal;line-height:1.5;text-align:left;color:#55238d}
+#popup.hHub .hReview8 button svg{flex:none;width:12px}
+#popup.hHub .hReview8 button:hover{background:#e9dbfa;color:#401977}
+#popup.hHub .hReview8 p,#popup.hHub .hReview8 details{flex:1 0 100%;font-size:14px;line-height:1.7;overflow-wrap:anywhere;margin:0;min-width:0;color:#534662}
+#popup.hHub .hReview8 p{white-space:pre-wrap}
+#popup.hHub .hReview8 summary{cursor:pointer;color:#603592}
+#popup.hHub #modalFoot{grid-area:4/2/-1/-1;padding:12px 21px;gap:9px;border-top:1px solid #eee8f6;background:#fdfcff}
+#popup.hHub #modalFoot a{color:#654599;white-space:nowrap}
+#popup.hHub #modalFoot .hActions{gap:8px}
+#popup.hHub #modalFoot button{white-space:nowrap;min-height:38px}
+#popup.hHub #modalFoot .primary{box-shadow:0 3px 10px #6f29c523}
+@media(max-width:880px){
+ #popup.hHub .hFilters{grid-template-columns:minmax(0,1fr) 97px 132px 105px;gap:6px;padding-inline:14px}
+ #popup.hHub #modalBody{padding-inline:14px}
+ #popup.hHub .hFilters select{padding-inline:5px}
+ #popup.hHub .hListRow button[data-open]{grid-template-columns:28px minmax(0,1fr) 78px 44px 63px;padding-left:8px;gap:5px}
+}
+@media(max-width:780px),(max-height:490px){
+ #popup.hHub[open]{display:flex;flex-direction:column;width:min(96vw,840px);height:95dvh;border-radius:18px}
+ #popup.hHub #modalTitle{padding:9px 12px;gap:8px;font-size:17px}
+ #popup.hHub #modalTitle .hSub,#popup.hHub #modalTitle .hLogo{display:none}
+ #popup.hHub #modalTitle .hCenter8{border:0;padding-left:1px}
+ #popup.hHub #modalTitle #close{margin-left:0;width:32px;height:32px}
+ #popup.hHub #modalTitle .hHubTools{margin-left:auto;gap:5px}
+ #popup.hHub #modalTitle .hHubTools button{min-height:31px;padding:6px 9px;font-size:13px;box-shadow:none}
+ #popup.hHub #modalTitle .hHubTools svg{display:none}
+ #popup.hHub .hTabs{flex-direction:row;flex-shrink:0;gap:5px;padding:7px 10px;border-right:none;overflow-x:auto;scrollbar-width:none;scroll-padding-inline:12px}
+ #popup.hHub .hTabs button{min-height:36px;gap:5px;padding:6px 10px;font-size:14px}
+ #popup.hHub .hTabs button svg{display:none}
+ #popup.hHub #modalBody{flex:1 1 auto;padding:7px 12px 10px}
+ #popup.hHub #hCount{font-size:12px;margin-bottom:5px}
+ #popup.hHub .hFilters{padding:10px 12px 4px}
+ #popup.hHub #modalFoot{padding:9px 12px}
+ #popup.hHub #modalFoot button{font-size:13px;padding:7px 12px}
+}
+@media(max-width:650px){
+ #popup.hHub .hFilters{grid-template-columns:1fr 1.2fr 1fr;gap:6px}
+ #popup.hHub .hFilters label{grid-column:1/-1}
+ #popup.hHub .hFilters select,#popup.hHub .hFilters label{font-size:13px;height:36px;padding-inline:6px}
+ #popup.hHub .hListRow button[data-open]{grid-template-columns:24px minmax(0,1fr) auto;gap:6px;padding:9px 2px 9px 6px;font-size:14px}
+ #popup.hHub .hListRow b{font-size:15px}
+ #popup.hHub .hListRow small{font-size:12px}
+ #popup.hHub .hListRow .hMeta8,#popup.hHub .hListRow .hMarks8{display:none}
+ #popup.hHub .hListRow .hScore8{display:inline}
+ #popup.hHub .hListRow [data-star]{width:34px}
+ #popup.hHub .hReview8{margin:0 4px 9px 36px}
+ #popup.hHub #modalFoot .hActions{gap:5px}
+ #popup.hHub #modalFoot a{font-size:12px}
+}
+@media(max-width:370px){
+ #popup.hHub #modalTitle{gap:5px;padding:7px 9px;font-size:16px}
+ #popup.hHub #modalTitle .hHubTools button{font-size:12px;padding-inline:6px}
+ #popup.hHub .hFilters select{font-size:12px;padding-inline:3px}
+ #popup.hHub #modalFoot{gap:5px;padding:8px}
+ #popup.hHub #modalFoot button{font-size:12px;padding:6px 8px}
+ #popup.hHub #modalFoot a{font-size:11px}
+}
+@media(max-height:490px){
+ #popup.hHub[open]{height:97dvh}
+ #popup.hHub #modalTitle,#popup.hHub .hTabs,#popup.hHub .hFilters,#popup.hHub #modalFoot{padding-block:4px}
+ #popup.hHub .hTabs button,#popup.hHub .hFilters select,#popup.hHub .hFilters label,#popup.hHub #modalFoot button{height:30px;min-height:30px;padding-block:2px}
+ #popup.hHub #modalBody{padding-top:3px}
+}
+@media(prefers-reduced-motion:reduce){
+ #desk #firmament{transform:none;transition:none}
+ #desk #book .hTurn{animation:none}
+}
+@media(max-width:420px){
+ #popup.hExam #modalTitle{gap:4px}
+ #popup.hExam #modalTitle strong{display:none}
+ #popup.hExam #hClock{font-size:15px}
+ #popup.hExam #modalTitle #close{width:30px;height:30px}
+}
+@media(max-aspect-ratio:10/9){
+ #desk .head #deskActions5{left:50%;transform:translate(-50%,100%)}
+}
+@media(max-aspect-ratio:10/9) and (max-width:400px){
+ #desk .head #deskActions5:has(#resume5:not([hidden])) #bookGuide5{width:31px;padding:0}
+ #desk .head #deskActions5:has(#resume5:not([hidden])) #bookGuide5 span{display:none}
+}
+#desk:not(:has(#book .page))>*{visibility:hidden}
+#popup.hHub #modalFoot .paperCredit{color:#654599;line-height:1.35;font-size:13px}
+#popup.hHub #modalFoot .paperCredit a{font-size:inherit}
+@media(max-width:540px){
+ #popup.hHub #modalFoot .paperCredit{font-size:11px}
+ #popup.hHub #modalFoot .paperCredit a{display:block}
+}

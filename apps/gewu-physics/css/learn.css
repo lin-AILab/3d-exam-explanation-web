@@ -1,0 +1,111 @@
+/* Reading and revision share the same paper-white surface. */
+#popup.learn5{width:min(725px,96vw);color:#2b2044;background:#faf8ff;--stroke5:#e7dff4;--muted5:#695f7c;--active5:#6126bd}
+#popup.learn5 #modalTitle{font-size:clamp(16px,2vw,20px);line-height:1.45;gap:5px}
+#popup.learn5 #modalTitle #close{flex-shrink:0}
+#popup.learn5 #modalBody{padding:2px 5px 4px 2px;line-height:1.58;scrollbar-gutter:stable;overflow-wrap:anywhere}
+#popup.learn5 #modalFoot{gap:8px;flex-wrap:wrap;justify-content:flex-end}
+#popup.learn5 #modalFoot small{margin-right:auto;color:var(--muted5)}
+#popup.learn5 #modalFoot button{min-height:41px;border:1px solid #e6dff2}
+#popup.learn5 #modalFoot button.primary{border-color:transparent}
+#popup.learn5 #modalBody button{border-radius:12px;transition:background-color .18s}
+#popup.learn5 #modalBody button:hover:not(:disabled){background:#f1eafe;color:#5917bb}
+#popup.learn5 #modalBody button[aria-pressed=true]{background:#eee4ff;border-color:#9e72ee;color:#551db2}
+#popup.learn5 .grid5{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#popup.learn5 .grid5 button{padding:12px 8px;background:white;border:1px solid var(--stroke5);min-height:48px}
+#popup.learn5 .grid5 svg{color:#773bd0}
+#popup.learn5 .pathList5{display:grid;gap:12px}
+#popup.learn5 .pathList5 button{padding:18px 16px;gap:16px;background:white;border:1px solid var(--stroke5);text-align:left;justify-content:flex-start}
+#popup.learn5 .pathList5 svg{font-size:22px;color:var(--active5)}
+#popup.learn5 .pathList5 button[aria-pressed=false] svg:last-child{visibility:hidden}
+#popup.learn5 .pathList5 button svg:last-child{margin-left:auto}
+#popup.learn5 .pathList5 b{font-size:17px}
+#popup.learn5 .pathList5 small{display:block;color:var(--muted5);font-size:14px;margin-top:4px}
+#popup.map5 section{border:1px solid var(--stroke5);border-radius:16px;background:#fff;overflow:hidden;margin-bottom:12px}
+#popup.map5 header,.mapRow5{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:3px 12px}
+#popup.map5 header{padding-block:9px;background:#f3edff;color:#562699}
+#popup.map5 header button,.mapRow5 [data-mark5]{padding:.42em .62em;white-space:nowrap;font-size:13px;font-weight:600}
+.mapRow5{border-top:1px solid #f2edf9;color:#493960}
+.mapRow5.here5{box-shadow:inset 4px 0 #833ee0;background:#fffaed}
+.mapRow5 button:first-child{flex:1;justify-content:flex-start;min-height:41px;text-align:left}
+.mapRow5 em{font:600 13px var(--ui);color:#835bd0;padding-right:5px}
+.mapRow5 small{margin-left:auto;font-variant-numeric:tabular-nums;color:#756d88}
+#popup.map5 #modalBody [data-mark5][aria-pressed=true]{background:#ffeac0;color:#7f490b}
+#popup.map5 header button{background:#fff}
+#popup.learn5 :is(.ask5,.solo5) img{display:block;width:min(100%,670px);margin:0 auto;background:#fff}
+.ask5 details{color:#633496}
+.ask5 summary,.quick5 summary{cursor:pointer;padding:7px 2px;font-weight:600}
+.ask5 h2{font-size:clamp(17px,2vw,21px);margin:9px 0 18px;font-weight:630}
+.ask5 button.ans5,.soloBar5 button{background:#fff;border:1px solid var(--stroke5)}
+.ask5 button.ans5{display:flex;justify-content:flex-start;width:100%;margin:8px 0;padding:13px 15px;text-align:left;gap:14px}
+.ask5 .ans5 b{color:#7038cc}
+#popup.learn5 #modalBody .right5{background:#e1f9ed;color:#175e46;border-color:#79c9a7;opacity:1}
+#popup.learn5 #modalBody .wrong5{background:#ffedeb;color:#a03842;border-color:#ffb8b0;opacity:1}
+#popup.learn5 .ans5:disabled{opacity:.78}
+#popup.learn5 #why5{padding:14px;background:#fff2d5;color:#724709;border-radius:12px;line-height:1.7}
+#popup.learn5 .soloBar5{display:flex;gap:9px;align-items:center;margin:14px 0;flex-wrap:wrap}
+#popup.learn5 .soloBar5 span{font-size:14px;color:#6a507f}
+#popup.learn5 .soloBar5 button{font-weight:700;min-width:41px;min-height:41px}
+#popup.learn5 textarea{border-radius:11px;border:1px solid #dcd2ed;resize:vertical;background:#fff;color:#35264c;font:15px/1.65 var(--ui);width:100%;padding:11px 14px}
+#popup.learn5 .tabs5{display:flex;gap:4px;border-radius:14px;padding:4px;background:#ede7f7;position:sticky;top:-2px;z-index:2}
+#popup.learn5 .tabs5 button{flex:1;min-height:39px;font-size:14px;font-weight:600}
+#popup.learn5 #modalBody .tabs5 [aria-pressed=true]{background:white;color:#6623cc;box-shadow:0 2px 6px #331b6117}
+#popup.learn5 .topic5{display:flex;flex-wrap:wrap;gap:7px;margin-block:14px}
+#popup.learn5 .topic5 button{background:white;border:1px solid var(--stroke5);padding:6px 12px;font-size:14px}
+.concept5{border-radius:15px;padding:19px 21px;line-height:1.6;background:linear-gradient(125deg,#2e1c51,#583196);color:white;display:grid;gap:7px}
+.concept5 b{color:#ffdf97;font:600 22px/1.35 'Cambria Math',var(--song)}
+.concept5 small{color:#e2d7fa}
+.concept5 span{font-size:14px}
+.branches5{display:flex;align-items:center;justify-content:center;gap:40px;padding:20px 8px;color:#543578}
+.branches5>b{max-width:33%;position:relative}
+.branches5>b:after,.branches5 button:before{content:'';position:absolute;top:50%;height:1px;width:20px;background:#bca3d9}
+.branches5>b:after{left:100%}
+.branches5>div{display:grid;gap:6px;position:relative}
+.branches5>div:before{content:'';position:absolute;inset:17px auto 17px -20px;border-left:1px solid #bca3d9}
+.branches5 button{padding:6px 14px;background:#eee6ff;color:#6226b2;position:relative;font-size:14px}
+.branches5 button:before{right:100%}
+#popup.learn5 .link5{width:100%;background:white;text-align:left;justify-content:flex-start;min-height:48px;padding:11px 13px;border:1px solid var(--stroke5);margin-top:6px}
+.link5 small{color:#7649be;font-variant-numeric:tabular-nums;margin-right:12px}
+.link5 em{margin-left:auto;font-style:normal;font-size:13px;color:var(--muted5);flex-shrink:0}
+.link5 svg{color:#7649be;font-size:13px}
+.quick5,.summary5,.memo5{display:block;background:white;padding:13px 16px;margin:10px 0;border-radius:14px;border:1px solid var(--stroke5);text-align:left;width:100%}
+#popup.learn5 .quick5 summary span{display:block;color:#855038;font-size:14px;font-weight:400;margin-top:4px}
+.quick5 button,.summary5{display:grid;text-align:left;gap:7px;padding:13px 14px;justify-content:stretch;width:100%}
+.quick5 button{border-top:1px solid #f0eaf8}
+.quick5 button small,.summary5 strong{color:var(--active5)}
+.care5{border-radius:14px;color:#8b4935;background:#fff0e8;border:1px solid #f4dbce;padding:15px 17px}
+.care5 b{margin-right:14px}
+#popup.learn5 .label5{display:block;font-weight:bold;margin:1em 0 .4em}
+#popup.learn5 :is(.summary5,.quick5 button){min-width:0;grid-template-columns:minmax(0,1fr);container-type:inline-size}
+#popup.learn5 .ckMath{font-size:1.2em;max-width:100%;overflow:auto;color:#532c90}
+#popup.learn5 .ckCell[style]{font-size:clamp(14px,calc(93cqw / var(--ck-width)),1em)}
+.memo5{white-space:pre-wrap;overflow-wrap:anywhere}
+.empty5{text-align:center;padding:2.5em 1em;color:#736387}
+.empty5 svg{font-size:30px}
+@media(max-width:560px){
+ #popup.learn5{font-size:14px;padding:14px 10px}
+ #popup.learn5 #modalFoot button{font-size:13px;padding:9px 10px}
+ #popup.learn5 #modalFoot{gap:6px}
+ #popup.learn5 .tabs5 button{font-size:12px}
+ #popup.learn5 .grid5{grid-template-columns:1fr 1fr}
+ #popup.learn5 .topic5 button{font-size:12.5px;padding:6px 9px}
+ #popup.learn5 #modalBody{padding-right:1px}
+ .mapRow5,#popup.map5 header{padding-inline:8px}
+ .mapRow5 small{display:none}
+ .mapRow5 [data-mark5]{padding:.64em .3em}
+ #popup.learn5 .pathList5 button{gap:9px;padding:15px 11px}
+ #popup.learn5 .pathList5 small{font-size:13px}
+ .quick5,.summary5,.memo5{padding:9px 11px}
+}
+#printNotes5{display:none}
+@page{size:A4;margin:14mm}
+@media print{
+ body:has(#printNotes5),html:has(#printNotes5){height:auto!important;overflow:visible!important;background:white!important}
+ body:has(#printNotes5)>:not(#printNotes5),body:has(#printNotes5) dialog::backdrop{display:none!important;background:none!important}
+ #printNotes5{display:block!important;color:#181526;font:11pt/1.7 var(--ui)}
+ #printNotes5 header{font-weight:bold;color:#562b91;border-bottom:2px solid #6733a4;padding-bottom:6px}
+ #printNotes5 img{width:auto;max-width:100%;max-height:210mm;display:block;margin:6mm auto}
+ #printNotes5 section{break-inside:avoid;padding:8pt 0;border-bottom:1px solid #dbd6e4}
+ #printNotes5 :is(h3,h2){margin:0;color:#502a81;break-after:avoid}
+ #printNotes5 .ckMath{font-size:13pt;display:block;color:#33205a}
+ #printNotes5 .ckRow{display:flex;flex-wrap:wrap}
+}

@@ -1,0 +1,160 @@
+/* Continuous chalk surface. Keep all row metrics identical before and after
+   activation so a spoken line cannot move the rows around it. */
+#lab #board #chalkView{
+ --ink8:clamp(19px,1.56vw,24px);
+ --math8:1.22em;
+ --answer8:1.34em;
+ --accent8:#ffda82;
+ --chalk8:#f6f2ff;
+ --explain8:#a6e9ff;
+ --green8:#98ebc2;
+ --warning8:#ffab9f;
+ padding:clamp(6px,.82vh,12px) clamp(8px,1.05vw,18px);
+ scrollbar-color:#a893c568 transparent;scrollbar-width:thin;
+ scroll-behavior:auto;overscroll-behavior:contain;
+ touch-action:pan-y pinch-zoom;
+}
+#lab #board #chalkView #chalk{
+ gap:0;
+ color:var(--chalk8);
+}
+#lab #board #chalkView.beyond:has(#recap5:not([hidden])){mask-image:none}
+#lab #board #chalkView #chalk .step{
+ --eqSize8:var(--math8);
+ position:relative;
+ font:calc(var(--ink8)*var(--textFactor))/1.54 var(--kai);
+ gap:.18em;
+ padding:.49em .48em .66em;
+ margin:0;
+ border:0;
+ border-radius:0;
+ color:var(--chalk8);
+ box-shadow:none;
+ background:transparent;
+ outline-offset:-2px;
+ opacity:.75;
+ transition:opacity .16s ease-out,background-color .18s ease-out;
+}
+#lab #board #chalkView #chalk .step.result5{--eqSize8:var(--answer8)}
+#lab #board #chalkView #chalk .step+.step{border-top:1px solid #f0dcff21}
+#lab #board #chalkView #chalk .step.active{opacity:1}
+#lab #board #chalkView #chalk .step:not(.active):focus-visible{opacity:1;background:#aa8bdd14}
+#lab #board #chalkView #chalk .step:active{transform:none}
+#lab #board #chalkView #chalk .step>b{
+ font:600 1.12em/1.32 var(--kai);
+ letter-spacing:.025em;
+ color:#d7c8ed;
+ text-shadow:none;
+}
+#lab #board #chalkView #chalk .step.active>b{color:var(--accent8);text-shadow:0 0 .68em #ffbd5426}
+#lab #board #chalkView #chalk .step>b[data-part]::after{
+ font:500 .65em/1.75 var(--ui);
+ color:var(--green8);
+}
+#lab #board #chalkView #chalk .words{
+ display:block;
+ line-height:inherit;
+ min-height:0;
+ text-wrap:pretty;
+ text-align:left;
+}
+#lab #board #chalkView #chalk .words .warn5{color:var(--warning8)}
+#lab #board #chalkView #chalk .words .fact5{color:var(--explain8)}
+#lab #board #chalkView #chalk .words .idea5{color:var(--green8)}
+#lab #board #chalkView #chalk .words :is(.first5,.mid5,.last5)::before{border-color:#93e9ff83}
+#lab #board #chalkView #chalk .step .eqn{
+ font:400 var(--eqSize8)/1.30 'Cambria Math',var(--kai);
+ color:#d6d2ec;
+ text-shadow:none;
+ padding-block:.05em;
+}
+#lab #board #chalkView #chalk .step.active .eqn,
+#lab #board #chalkView #chalk .step.result5 .eqn{color:var(--accent8)}
+#lab #board #chalkView #chalk .step .eqn math{filter:none}
+#lab #board #chalkView #chalk .step.active.spokenMath .eqn math{filter:drop-shadow(0 0 4px #ffcf552f)}
+#lab #board #chalkView #chalk .ckMath{gap:.12em;overflow:visible;padding:.06em .01em}
+#lab #board #chalkView #chalk .ckRow{gap:.16em .25em}
+#lab #board #chalkView #chalk .ckCell{
+ padding:.12em .13em .16em;
+ line-height:1.25;
+ max-width:100%;
+}
+#lab #board #chalkView #chalk .ckCell[style]{
+ font-size:clamp(13px,calc(96cqw / var(--ck-width)),1em)
+}
+#lab #board #chalkView #chalk .ckCell.wrapped8{
+ display:grid;grid-template-columns:max-content;max-width:100%;gap:.1em;
+}
+#lab #board #chalkView #chalk .mathPart8{display:flex;align-items:center}
+#lab #board #chalkView #chalk .continuation8{padding-left:.88em}
+#lab #board #chalkView #chalk .step.result5 .eqn .ckRow:last-child .ckCell:last-child{
+ border-radius:.3em .24em .31em .19em;
+ box-shadow:0 0 0 1.5px #ffd675b3;
+ background:#ffd67507;
+}
+#lab #board #chalkView #chalk .step.active.spokenMath:not(.result5) .eqn .ckRow:last-child .ckCell:last-child::after{
+ border-color:#ffe59b85;
+ border-width:0 0 1.5px;
+ bottom:.02em
+}
+#lab #board #chalkView #reveal,#lab #board #chalkView #recap5{
+ padding:.7em .78em;
+ margin-top:.45em;
+ border:0;
+ border-radius:10px;
+ font:calc(var(--ink8)*var(--textFactor)*.88)/1.55 var(--ui);
+}
+#lab #board #chalkView #reveal{text-align:left;color:#ffdf95;background:#ffdb8210}
+#lab #board #chalkView #recap5{background:#ab80ff16;color:var(--chalk8)}
+#lab #board #chalkView #recap5 strong{font-size:.84em;font-weight:600;margin-top:.35em;color:var(--accent8)}
+#lab #board #chalkView #recap5 b{color:var(--warning8)}
+#lab.boardFocus #board #chalkView #chalk .step{padding-inline:clamp(8px,1.65vw,40px);padding-block:.82em;opacity:.93}
+#lab.boardFocus #board #chalkView #chalk .step.active{opacity:1;background:linear-gradient(90deg,#bda0f410,transparent)}
+#lab.boardFocus #board #chalkView #chalk .step[data-note8]::before{
+ content:attr(data-note8);
+ display:block;
+ margin-bottom:.45em;
+ color:var(--green8);
+ font:600 .85em/1.5 var(--ui);
+ letter-spacing:.04em;
+}
+#lab #board #chalkView.plain8 #chalk .step .words>span,
+#lab #board #chalkView.plain8 #chalk .step .eqn [data-match5]{color:inherit;font-weight:inherit}
+#lab #board #chalkView.plain8 #chalk .step .words>span::before,
+#lab #board #chalkView.plain8 #chalk .step .ckCell::after{display:none}
+#lab #board #chalkView.plain8 #chalk .step .ckCell{box-shadow:none;background:none}
+#lab #board #chalkView.plain8 #chalk .step .eqn math{filter:none}
+@media(hover:hover){
+ #lab #board #chalkView #chalk .step:not(.active):hover{opacity:1;background:#c1a0ff0e}
+ #lab #board #chalkView #recap5:hover,#lab #board #chalkView #reveal:hover{background:#ffe59b1f}
+}
+@media(prefers-reduced-motion:no-preference){
+ #lab #board #chalkView #chalk .step.active{animation:appearChalk8 .17s cubic-bezier(.16,.78,.43,1)}
+ @keyframes appearChalk8{from{translate:0 .26em}to{translate:0 0}}
+}
+@media(prefers-reduced-motion:reduce){
+ #lab #board #chalkView #chalk .step{transition:none}
+}
+@media(max-height:800px){
+ #lab #board #chalkView{--ink8:clamp(18px,1.53vw,21px);--math8:1.17em;--answer8:1.24em;padding:5px 10px 7px}
+ #lab #board #chalkView #chalk .step{padding:.37em .35em .49em;line-height:1.48;gap:.12em}
+ #lab #board #chalkView #chalk .ckCell{padding-block:.08em .1em}
+}
+@container lesson (width < 525px){
+ #lab #board #chalkView{--ink8:18px;--math8:1.16em;--answer8:1.21em;padding:5px 6px}
+ #lab #board #chalkView #chalk .step{padding:.38em .34em .48em;line-height:1.45;gap:.13em}
+ #lab #board #chalkView #chalk .ckCell{padding-block:.08em .10em}
+}
+@container lesson (width < 415px){
+ #lab #board #chalkView{--ink8:17px;--math8:1.14em;--answer8:1.16em;padding:5px 4px}
+ #lab #board #chalkView #chalk .step{padding:.32em .31em .38em;line-height:1.42;gap:.09em}
+ #lab #board #chalkView #chalk .ckCell{padding-block:.075em .1em}
+ #lab #board #chalkView #chalk .ckMath{gap:.08em}
+ #lab #board #chalkView #chalk .step>b[data-part]::after{display:none}
+}
+@media(max-height:670px) and (max-width:920px){
+ #lab #board #chalkView{--ink8:16px;--math8:1.13em;--answer8:1.16em;padding:3px}
+ #lab #board #chalkView #chalk .step{padding:.27em .27em .31em;line-height:1.37;gap:.06em}
+ #lab #board #chalkView #chalk .ckCell{padding-block:.06em .08em}
+ #lab #board #chalkView #chalk .ckMath{gap:.05em}
+}

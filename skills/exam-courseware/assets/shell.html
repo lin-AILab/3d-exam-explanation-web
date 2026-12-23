@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; media-src data: blob:; font-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>互动课堂</title>
+<style>/*BUNDLE_CSS*/</style>
+</head>
+<body>
+<main id="home"></main><main id="lesson" hidden></main>
+<dialog id="modal" aria-labelledby="modalTitle">
+<header><strong id="modalTitle"></strong><button id="modalClose" aria-label="关闭">×</button></header>
+<div id="modalBody"></div>
+</dialog>
+<div id="toast" hidden role="status"></div>
+<noscript>请在启用 JavaScript 的浏览器中打开此离线课件。</noscript>
+<script id="courseData" type="application/json">/*COURSE_JSON*/</script>
+<script>/*BUNDLE_JS*/</script>
+</body>
+</html>

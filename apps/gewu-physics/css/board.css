@@ -1,0 +1,291 @@
+/* 解题板书：随段落定位，控制栏固定，正文占用的高度始终稳定。 */
+#lab #boardBar{
+ display:flex;align-items:center;flex:0 0 auto;min-width:0;gap:.38em;
+ padding:.29em .48em .34em;color:#edddff;font:500 clamp(12.5px,min(max(.97vw,13px),2.13cqw),16px)/1.36 var(--ui);
+ background:linear-gradient(105deg,#251934d9,#211630c4);
+ border-bottom:1px solid #dfc7ff17;font-variant-numeric:tabular-nums
+}
+#lab #boardBar button,#lab #boardBar #follow{
+ display:inline-flex;align-items:center;justify-content:center;gap:.39em;padding:.32em .47em;
+ font:inherit;line-height:1.36;color:#e5d4fc;border-radius:7px;
+ background:transparent;border:1px solid transparent;box-shadow:none
+}
+#lab #boardBar #follow{position:static;right:auto;bottom:auto;color:#ffe199;background:#ffdc8815}
+#lab #boardBar #follow:not([hidden])~:is(#allNotes,#compactTitle){display:none}
+#lab #boardBar #allNotes{color:#ffe095;font-weight:600;letter-spacing:.025em}
+#lab #boardBar #allNotes svg{filter:drop-shadow(0 0 5px #ffcb6261)}
+#lab #boardBar button:disabled{opacity:.3}
+#lab #boardBar button:hover:not(:disabled),#lab #boardBar #expandBoard.active{
+ background:#b187eb28;color:#fff5ca;border-color:#e3c0ff1a
+}
+#lab #boardBar .boardNav{display:flex;gap:0;align-items:center}
+#lab #boardBar .boardNav button{min-width:2.15em;min-height:2.1em;padding:.15em .32em}
+#lab #boardBar #compactStep{font-size:.93em;color:#d9c8e8;min-width:4.1em;letter-spacing:.015em}
+#lab #boardBar #miniPlay,#lab #boardBar #compactTitle,#lab #focusOrig{display:none}
+#lab #boardBar #modeWrap{display:flex;align-items:center;margin-left:auto;position:relative;cursor:pointer}
+#lab #boardMode{
+ appearance:none;-webkit-appearance:none;font:inherit;font-size:.94em;letter-spacing:.025em;
+ padding:.3em 1.8em .3em .72em;line-height:1.42;border-radius:8px;
+ background:#bd98fc14;color:#f1e8ff;border:1px solid #cba3ff2b
+}
+#lab #boardMode:hover{background:#bc97ff2e}
+#lab #boardMode option{background:#291c3c;color:#fff}
+#modeWrap>span{display:flex;position:absolute;right:.45em;pointer-events:none;color:#d4aaff}
+#modeWrap svg{width:1em;height:1em}
+#lab #boardBar #expandBoard{padding:.41em}
+#lab #boardBar #expandBoard svg{width:1.27em;height:1.27em}
+#lab.boardFocus #lesson :is(#paperPane,#heightBar){display:none}
+#lab.boardFocus #lesson #focusOrig{display:inline-flex;align-items:center;margin-left:auto;font-size:.93em;white-space:nowrap;color:#653699;background:#fff;padding:.38em .62em;line-height:1.35;border-radius:32px}
+#lab.boardFocus #lesson #board{margin-top:.2em}
+#lab #chalkView{scrollbar-gutter:stable;padding:.53em .53em .56em .68em;scroll-padding-block:7px}
+#lab #board #chalk.sizing .step[hidden]{display:grid!important;visibility:hidden!important}
+#lab #board .step .ckCell[style],#popup.transcript .ckCell[style]{font-size:clamp(13px,calc(97cqw / var(--ck-width)),1em)}
+#popup.transcript .boardLine .ckMath{font-size:1.24em}
+@media(max-width:510px){
+ #popup.transcript.showNotes .transLine{position:relative;display:block;padding:.8em .58em}
+ #popup.transcript.showNotes .transText{display:block}
+ #popup.transcript.showNotes time{position:absolute;right:.72em;top:.87em;text-align:right}
+ #popup.transcript.showNotes .transText b{padding-right:3.2em}
+ #popup.transcript.showNotes .boardLine{line-height:1.52}
+ #popup.transcript.showNotes #modalBody{padding-inline:5px}
+ #popup.transcript.showNotes .boardLine .ckMath{font-size:1.27em}
+}
+#lab #seek{touch-action:pan-y}
+#lab #cue span{max-width:11.5em}
+#lab #boardBar #compactStep{cursor:pointer}
+#lab #questionScroll{mask-image:linear-gradient(to bottom,transparent,#000 var(--paper-top,0px),#000 calc(100% - var(--paper-bottom,0px)),transparent)}
+@container bench (width < 605px){
+ #lab #cue span{white-space:normal;max-width:6em;text-wrap:balance;line-height:1.23}
+ #lab #cue{gap:.13em}
+}
+@media (min-width:921px) and (max-height:950px){
+ #lab #lesson #parts{gap:.21em}
+ #lab #lesson #parts button{padding-block:.31em}
+ #lab #lesson #abstract{margin-block:.38em;line-height:1.45}
+ #lab #board .step .eqn{padding-block:0}
+ #lab #board .step .ckMath{padding-block:.04em;gap:.09em}
+ #lab #board .step .ckCell{padding-block:.08em .09em}
+}
+#lab #board .step .words{line-break:strict;font-kerning:normal}
+#lab #board .step.active .eqn{color:#ffdea3;text-shadow:none;transition:color .17s}
+#lab #board .step.active .eqn math{filter:none}
+#lab #board .step.active.spokenMath .eqn{color:#ffdc78;text-shadow:0 0 12px #ffbd5557}
+#lab #board .step.active.spokenMath .eqn math{filter:drop-shadow(0 0 5px #ffcf5b54)}
+@media(prefers-reduced-motion:no-preference){
+ #lab #board .step.quickInk.active .words>span,#lab #writeSampleText>span{animation:inkIn .088s ease-out var(--delay,0s) backwards}
+ #lab #board .step.quickInk.active .eqn{animation:inkIn .18s ease-out var(--ink-end,1.7s) backwards}
+ #lab #board .step.quickInk.active.spokenMath .eqn{animation:none}
+ @keyframes inkIn{from{opacity:0}to{opacity:1}}
+}
+@media(max-height:800px){
+ #lab #boardBar{padding-block:.13em .24em}
+ #lab #chalkView{padding-block:.4em}
+}
+@container lesson (width < 480px){
+ #lab #boardBar{gap:.1em;padding-inline:.24em;font-size:12.5px}
+ #lab #boardBar .boardNav button{min-width:2.27em;min-height:2.27em}
+ #lab #boardBar #compactStep{min-width:3.75em;font-size:.92em}
+ #lab #boardBar #allNotes,#lab #boardBar #follow{padding-inline:.26em}
+ #lab #boardBar #expandBoard{padding:.35em}
+ #lab #chalkView{padding-inline:.36em .24em}
+ #lab #board .step{padding-inline:.62em}
+}
+@container lesson (width < 353px){
+ #lab #boardBar #allNotes svg,#lab #boardBar #follow svg{display:none}
+ #lab #boardBar #allNotes,#lab #boardBar #follow{padding-inline:.22em}
+ #lab #boardBar{font-size:12px;padding-inline:.13em;gap:0}
+ #lab #boardBar #miniPlay{display:none}
+ #lab #boardBar #boardMode{padding:.32em 1.6em .32em .42em}
+}
+@media(max-width:920px),(max-aspect-ratio:10/9){
+ #lab #boardBar .boardNav #miniPlay{display:flex}
+ #lab #boardBar .boardNav #miniPlay svg{width:1.08em;height:1.08em}
+ #lab #boardBar{text-wrap:nowrap}
+ #lab.duet #lesson{padding:.3em .28em;margin:0 .24em .22em}
+ #lab.duet #bench{flex:0 0 clamp(min(50%,370px),var(--duet-bench,58%),58%)}
+ #lab.duet #lesson #board{margin:0}
+ #lab.duet #boardBar #allNotes,#lab.duet #boardBar #expandBoard,#lab.duet #boardBar .boardNav #miniPlay{display:none}
+ #lab.duet #boardBar #compactTitle{
+  display:block;text-overflow:ellipsis;min-width:0;flex:1;text-align:left;
+  white-space:nowrap;overflow:hidden;letter-spacing:0;padding-inline:.46em;
+  color:#ffe39a;font-weight:600
+ }
+ #lab.duet #boardBar #compactTitle svg{vertical-align:-.18em}
+ #lab.duet #boardBar #follow:not([hidden])~#compactTitle{display:none}
+ #lab.duet #boardBar{padding-block:.15em .24em}
+ #lab.duet #boardBar .boardNav{margin-left:auto}
+ #lab.duet #boardBar #modeWrap{margin-left:.25em}
+ #lab.duet #chalkView{padding-inline:.32em .12em}
+ #lab.duet #board .step{padding:.37em .54em;line-height:1.43;gap:.09em}
+ #lab.duet #board .step .words{min-height:1.42em}
+ #lab.duet #board .step .ckMath{gap:.07em}
+ #lab #lessonFooter{background:transparent}
+ #lab.boardFocus:not(.duet) #lesson{height:max(500px,calc(100dvh - 58px))}
+}
+@media(max-width:353px){
+ #popup.transcript{width:98vw;max-width:98vw;padding-inline:8px}
+ #popup.transcript.showNotes #modalBody{padding-inline:2px}
+ #popup.transcript.showNotes .transLine{padding-inline:.48em}
+ #lab #boardBar .boardNav #miniPlay{display:none}
+ #lab.duet #boardBar #compactTitle svg{display:none}
+ #lab.duet #board .step{font-size:calc(16.5px*var(--textFactor));padding:.34em .4em}
+}
+@media(max-width:430px) and (max-height:630px){
+ #lab.duet #labHead{height:36px;flex-basis:36px}
+ #lab.duet #simHead{min-height:26px;padding-block:.14em}
+ #lab.duet #captionRow{min-height:34px}
+ #lab.duet #caption{line-height:1.29;font-size:13px}
+ #lab.duet #cue{min-width:2.25em;padding:.42em .34em}
+ #lab.duet #cue span{display:none}
+ #lab.duet #console{padding-block:.18em}
+ #lab.duet #board .step{padding-block:.25em;gap:.035em;line-height:1.34}
+ #lab.duet #board .step .words{min-height:1.34em}
+ #lab.duet #board .step .eqn{padding-block:0}
+ #lab.duet #board .step .ckCell{padding-block:.055em}
+ #lab.duet #board .step .ckMath{padding-block:.025em}
+}
+@media(max-height:520px) and (orientation:landscape){
+ #lab #labHead #layout{display:flex}
+ #lab.duet{display:flex;flex-direction:column;overflow:auto}
+ #lab.duet #labHead{flex:0 0 37px;height:37px}
+ #lab.duet #labGrid{display:grid;grid-template-columns:minmax(0,54fr) minmax(0,46fr);height:auto;min-height:268px}
+ #lab.duet #bench{height:auto;min-height:0}
+ #lab.duet #simControls{display:none}
+ #lab.duet #simHead{min-height:26px;padding-block:.14em}
+ #lab.duet #console{padding-block:.2em}
+ #lab.duet #captionRow{min-height:32px}
+ #lab.duet #caption{font-size:13px}
+ #lab.duet #lesson{margin-top:.15em}
+ #lab.duet #boardBar #compactTitle svg{display:none}
+}
+
+/* 笔速独立于播放器。面板放在板书滚动区域外，窄屏可用。 */
+#lab :is(#writeRateButton,#dwellStatus,#dwellReset,.timingPanel,#writeSample)[hidden]{display:none!important}
+#lab #boardBar :is(#writeRateButton,#dwellButton){
+ gap:.28em;white-space:nowrap;font-size:.94em;font-weight:550;padding:.31em .63em;
+ color:#ffe3a3;background:#ffd6800e;border-color:#f6cc763d;font-variant-numeric:tabular-nums
+}
+#lab #boardBar #writeRateButton svg{height:1.05em;width:1.05em}
+#lab #boardBar :is(#writeRateButton,#dwellButton):is(:hover,[aria-expanded=true]){background:#ffda8121;border-color:#ffd78399;color:#ffe5a4}
+#lab .timingPanel{
+ position:fixed;z-index:120;box-sizing:border-box;width:min(334px,calc(100vw - 16px));
+ max-height:calc(100dvh - 16px);overflow:auto;overscroll-behavior:contain;
+ font:500 14px/1.45 var(--ui);font-variant-numeric:tabular-nums;
+ padding:13px 16px 14px;color:#fff8ff;border-radius:16px;border:1px solid #ac85e87a;
+ background:linear-gradient(135deg,#382654,#271a40 55%,#211735);
+ box-shadow:0 12px 36px #12082452,0 2px 6px #160d1f40,inset 0 1px #fff1;
+}
+#lab .timingPanel :focus-visible{outline:2px solid #f6d081;outline-offset:2px}
+#lab .timingPanel button{padding:.34em .4em;color:#ebdefd;border-radius:8px;background:#ffffff0b;border:1px solid #b9a5e632;font:inherit}
+#lab .timingPanel button:hover{background:#eadbff22;color:#fff}
+#lab .timingPanel .rateHeading,#lab .timingPanel .rateTrack{display:flex;align-items:center;gap:10px}
+#lab :is(#writeRateLabel,#dwellLabel){font-size:16px;font-weight:650}
+#lab :is(#writeRateValue,#dwellValue){font-size:16px;font-weight:650;color:#ffdc86}
+#lab .timingPanel :is(#writeRateClose,#dwellClose){width:28px;height:28px;padding:0;margin-left:auto;border-color:transparent;background:transparent;font:22px/26px var(--ui);color:#d3c0e8}
+#lab .timingPanel :is(#writeRateClose,#dwellClose):hover{background:#ffffff16;color:#fff}
+#lab .timingPanel .rateTrack{margin:6px 0 7px;color:#dcccfa;font-size:12px}
+#lab :is(#writeRate,#dwellTime){width:100%;flex:1;min-width:0;cursor:pointer;margin:0;height:30px;background:none;appearance:none;touch-action:pan-y;border-radius:10px}
+#lab :is(#writeRate,#dwellTime)::-webkit-slider-runnable-track{height:5px;border-radius:10px;background:linear-gradient(to right,#a57afb,#ffdc86 var(--filled),#625078 var(--filled))}
+#lab :is(#writeRate,#dwellTime)::-webkit-slider-thumb{appearance:none;margin-top:-5px;border-radius:50%;width:15px;height:15px;background:#fff5d1;border:3px solid #efb753;box-shadow:0 0 12px #ffc75866}
+#lab :is(#writeRate,#dwellTime)::-moz-range-track{height:5px;border-radius:10px;background:#625078}
+#lab :is(#writeRate,#dwellTime)::-moz-range-progress{background:#ffdc86;height:5px;border-radius:10px}
+#lab :is(#writeRate,#dwellTime)::-moz-range-thumb{background:#fff5d1;border:3px solid #efb753;border-radius:50%;width:11px;height:11px}
+#lab .timingPanel .ratePresets{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+#lab .timingPanel :is([data-write-rate],[data-dwell]).active{color:#ffe099;background:#ffdb8717;border-color:#fbce7caa}
+#lab .timingPanel #writeSample{margin-top:12px;display:flex;gap:5px;justify-content:space-between;align-items:center;width:100%;padding:10px 9px;
+ background:#160e27bd;border-color:#b592ff2b;color:#ffdfa1;text-align:left}
+#lab #writeSampleText{white-space:normal;font:17px/1.5 var(--kai);color:#f8edff}
+#lab #writeSample>span:last-child{display:inline-flex;align-items:center;gap:4px;font-size:12px}
+#lab #writeSample svg{height:14px;width:14px}
+#lab :is(#writeRateHelp,#dwellHelp){margin-top:10px;font-size:12px;color:#d2bfec}
+@container lesson (width < 500px){
+ #lab #boardBar :is(#writeRateButton,#dwellButton) .rateName{display:none}
+ #lab #boardBar :is(#writeRateButton,#dwellButton){padding-inline:.43em}
+}
+@container lesson (width < 414px){
+ #lab #boardBar #boardMode{padding-inline:.42em 1.42em}
+ #lab #boardBar #modeWrap>span{right:.25em}
+ #lab #boardBar #allNotes svg,#lab #boardBar #follow svg{display:none}
+ #lab #boardBar .boardNav button{min-width:2em;padding-inline:.2em}
+ #lab #boardBar :is(#writeRateButton,#dwellButton){padding-inline:.33em}
+}
+@container lesson (width < 374px){
+ #lab #boardBar :is(#writeRateButton,#dwellButton){min-width:3.08em}
+ #lab #boardBar #compactTitle svg{display:none}
+ #lab #boardBar #expandBoard{padding-inline:.22em}
+}
+@container lesson (width < 338px){
+ #lab #boardBar #writeRateButton svg{display:none}
+ #lab #boardBar .boardNav #miniPlay{display:none}
+ #lab #boardBar #compactStep{min-width:3.2em;letter-spacing:0}
+ #lab #boardBar #follow,#lab #boardBar #allNotes{padding-inline:.12em}
+}
+@media(max-width:355px){
+ #lab .timingPanel{padding-inline:12px}
+ #lab #writeSampleText{font-size:15px}
+}
+/* The timer occupies the toolbar, keeping the complete equation and scene in view. */
+#lab #dwellPanel .dwellScope{display:grid;grid-template-columns:1fr 1fr;gap:3px;margin-top:10px;padding:3px;border-radius:10px;background:#160e279c}
+#lab #dwellPanel .dwellScope button{border-color:transparent;background:none;font-size:13px;color:#cebbec}
+#lab #dwellPanel .dwellScope button.active{background:#604096;color:#fff;border-color:#af89f849}
+#lab #dwellPanel #dwellReset{width:100%;margin-top:9px;color:#ffe09d;font-size:13px}
+#lab #boardBar #dwellButton.custom{border-color:#ffd17b9e;background:#f8c77620}
+#lab #boardBar #dwellButton svg{width:1.12em;height:1.12em}
+#lab #boardBar #dwellStatus{display:flex;align-items:center;gap:.35em;white-space:nowrap;margin-right:auto}
+#lab #boardBar #dwellPause{gap:.32em;padding:.15em .22em;color:#ffdf97}
+#lab #boardBar #dwellLeft{min-width:3.72em;text-align:center}
+#lab #boardBar #dwellRing{
+ display:grid;place-items:center;flex:none;width:1.76em;height:1.76em;border-radius:50%;
+ background:conic-gradient(#ffdb89 var(--remaining,100%),#77608a80 0)
+}
+#lab #boardBar #dwellRing svg{width:calc(100% - 4px);height:calc(100% - 4px);padding:2px;border-radius:50%;background:#291c3e}
+#lab #boardBar #dwellSkip{
+ padding:.32em .51em;gap:.13em;font-weight:650;color:#36213e;border-color:#ffdf92;
+ background:linear-gradient(115deg,#fff0ba,#ffcd6d);box-shadow:0 1px 9px #ffd47321
+}
+#lab #boardBar #dwellSkip:hover{background:#fff1c9}
+#lab #dwellSkip span:last-child{display:flex}
+#lab #boardBar.reading :is(#allNotes,#compactTitle){display:none}
+@container lesson (width < 970px){
+ #lab #boardBar.reading .boardNav{display:none}
+}
+@container lesson (width < 735px){
+ #lab #boardBar.reading #modeWrap{display:none}
+ #lab #boardBar.reading #follow:not([hidden])~:is(#writeRateButton,#dwellButton) .rateName{display:none}
+}
+@container lesson (width < 610px){
+ #lab #boardBar :is(#writeRateButton,#dwellButton) .rateName{display:none}
+ #lab #boardBar :is(#writeRateButton,#dwellButton){padding-inline:.36em}
+}
+@container lesson (width < 530px){
+ #lab #boardBar.reading #writeRateButton{display:none}
+ #lab #boardBar .boardNav button{min-width:2em;padding-inline:.17em}
+ #lab #boardBar :is(#allNotes,#follow) svg{display:none}
+ #lab #boardBar :is(#writeRateButton,#dwellButton){padding-inline:.26em;gap:.14em}
+}
+@container lesson (width < 484px){
+ #lab #boardBar:not(.reading) #dwellShort{display:none}
+ #lab #boardBar #dwellButton{padding-inline:.32em;min-width:2.15em}
+ #lab #boardBar #dwellButton svg{width:1.3em;height:1.3em}
+ #lab #boardBar.reading #dwellStatus{gap:.06em}
+ #lab #boardBar.reading :is(#dwellSkip,#dwellPause){padding-inline:.22em}
+}
+@container lesson (width < 385px){
+ #lab #boardBar #writeRateButton svg,#lab #boardBar.reading #dwellSkip span:last-child{display:none}
+ #lab #boardBar #boardMode{padding-inline:.34em 1.3em}
+ #lab #boardBar #compactStep{min-width:3.25em;letter-spacing:0;font-size:.87em}
+ #lab #boardBar.reading #dwellShort{display:none}
+}
+@container lesson (width < 352px){
+ #lab #boardBar{padding-inline:.08em;gap:0}
+ #lab #boardBar .boardNav #miniPlay{display:none}
+ #lab #boardBar.reading #dwellState{display:none}
+ #lab #boardBar #writeRateButton{min-width:2.55em}
+ #lab #boardBar .boardNav button{min-width:1.82em}
+}
+@container lesson (width < 330px){
+ #lab #boardBar #compactStep{word-spacing:-.22em}
+ #lab #boardBar #expandBoard{padding-inline:.08em}
+ #lab #boardBar :is(#allNotes,#follow){letter-spacing:-.035em;padding-inline:0}
+ #lab #boardBar .boardNav button{padding-inline:.06em}
+}

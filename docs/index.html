@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#170d38">
+<meta name="description" content="广东高考物理 2022—2026 年五套试卷，内置 76 道完整真题、465 步 AI 教师男声讲解和 76 个互动实验。下载一个 HTML，首次打开即可离线学习。">
+<title>格物课堂 · 广东高考物理真题精讲</title>
+<link rel="icon" href="atom.svg" type="image/svg+xml">
+<link rel="stylesheet" href="site.css">
+<script src="site.js" defer></script>
+</head>
+<body>
+<svg class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+ <symbol id="forward" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+ <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 5V3H4v13h1"/></symbol>
+ <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4v16l13-8z"/></symbol>
+ <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4" d="M8 4v16M16 4v16"/></symbol>
+</svg>
+<div class="sky" id="top">
+  <div class="stars"></div>
+  <header class="wrap">
+    <a class="brand" href="#top"><img src="atom.svg" alt="" width="44" height="44">格物课堂</a>
+    <nav aria-label="主导航"><a href="#courses">真题课件</a><a href="#tour">功能演示</a><a href="#skill">Skill 指南</a><a href="#project">开源项目</a></nav>
+    <a class="light" id="openCourse" href="../examples/physics.html"><svg aria-hidden="true"><use href="#play"/></svg>体验课件</a>
+  </header>
+  <main class="wrap hero">
+    <section class="intro">
+      <p class="eyebrow"><i></i> 开源互动课堂 <b>·</b> GEWU CLASSROOM</p>
+      <h1>让每一道真题，<br>都成为一堂<em>互动课</em>。</h1>
+      <p class="description">广东高考物理 · 2022—2026 年，五年 76 题。<br>翻开试卷，跟着板书推导，用实验验证每一步。</p>
+      <div class="actions">
+        <a class="btn gold" id="htmlDownload" href="../examples/physics.html" download><svg aria-hidden="true"><use href="#download"/></svg><span>下载离线 HTML</span></a>
+        <a class="btn ghost" id="skillDownload" href="exam-courseware.zip" download><svg aria-hidden="true"><use href="#download"/></svg>下载 Skill</a>
+      </div>
+      <p class="paper-access"><span id="accessTip"><a href="../examples/physics.html">在线体验</a>按题加载，离线版含全部题图和录音。</span><a href="#skill">如何使用 Skill</a></p>
+    </section>
+    <section class="lab" aria-label="可互动的匀速圆周运动演示">
+      <div class="viewport">
+        <canvas id="orbit" width="1200" height="940" role="img" aria-label="沿倾斜圆轨道运动的小球，切线方向表示速度，指向圆心方向表示向心加速度。"></canvas>
+      </div>
+      <div class="speed">
+        <button id="toggle" aria-label="暂停运动"><svg><use href="#pause"/></svg></button>
+        <label for="omega">角速度</label>
+        <input id="omega" type="range" min="0.2" max="1.6" step="0.1" value="0.6">
+        <output id="omegaValue" for="omega">0.6 rad/s</output>
+      </div>
+    </section>
+  </main>
+</div>
+<section class="wrap block" id="courses">
+ <div class="head"><div><span class="overline">COURSES</span><h2>广东高考物理 · 真题精讲</h2></div><p>2022—2026 年 · 5 套试卷 · 76 道题</p></div>
+ <div class="cards">
+  <article>
+   <a class="frame" href="../examples/physics.html"><img loading="lazy" decoding="async" src="media/classroom.jpg" alt="广东高考物理试卷首页与年份切换" width="1280" height="800"></a>
+   <div class="cardtext"><h3>从第一题开始</h3><p>点开任意一道题，听 AI 教师男声讲解，跟着板书逐步推导。在「播放与板书设置」中可静音或导入个人配音包。</p>
+   <div class="links"><a href="../examples/physics.html">翻开试卷 <svg><use href="#forward"/></svg></a><a href="#paper-info">离线使用说明</a></div></div>
+  </article>
+  <article>
+   <a class="frame" href="../examples/physics.html#q=2026-8"><img loading="lazy" decoding="async" src="media/physics.jpg" alt="2026 年第 8 题的同轴转动实验与向心加速度推导" width="1280" height="800"></a>
+   <div class="cardtext"><h3>2026 年第 8 题 · 四个小球同轴转动</h3><p>两组小球的角速度相同，为什么向心加速度不同？拖动滑块，比较内圈和外圈的运动。</p>
+   <div class="links"><a href="../examples/physics.html#q=2026-8">进入互动实验 <svg><use href="#forward"/></svg></a><a href="#tour">看操作演示</a></div></div>
+  </article>
+ </div>
+ <aside class="paper-note" id="paper-info"><strong>一个文件，五套真题</strong><p>下载课件，断网也能看题、听讲解、做实验。点「放大原题」查看图线和刻度。学习进度、笔记和设置自动保存在本机浏览器。题面按题裁切自 deekur/gaokaophysics，汇编采用 CC BY-NC 4.0。课件与内置合成配音供非商业教学和学习。<a data-repo="/blob/main/THIRD_PARTY_NOTICES.md" href="../THIRD_PARTY_NOTICES.md">查看来源与许可</a></p></aside>
+</section>
+<section class="tint" id="tour">
+ <div class="wrap block feature">
+  <div><span class="overline">WALKTHROUGH</span><h2>看看课堂怎么用</h2>
+   <div class="choices" role="group" aria-label="切换功能演示">
+     <button data-file="flip" aria-pressed="true"><b>01</b>翻卷与选题</button>
+     <button data-file="experiment" aria-pressed="false"><b>02</b>动手做实验</button>
+     <button data-file="board" aria-pressed="false"><b>03</b>分步板书</button>
+     <button data-file="study" aria-pressed="false"><b>04</b>学习记录</button>
+     <button data-file="physics" aria-pressed="false"><b>05</b>同轴转动精讲</button>
+   </div>
+  </div>
+  <figure><img id="gif" alt="翻卷与选题操作演示" decoding="async" width="1152" height="720" data-src="media/flip.gif"><button id="replay">重新演示</button></figure>
+ </div>
+</section>
+<section class="wrap block install" id="skill">
+ <div><span class="overline">EXAM COURSEWARE SKILL</span><h2>用 Skill 制作其他课程</h2>
+  <p>告诉编程助手你想讲的科目。它会按近五个考试年度查找真题、核对来源，逐题编写讲解和板书，设计适合该学科的互动。</p>
+  <a class="btn violet" data-repo="/blob/main/README.md" href="../README.md">查看跨平台安装指南 <svg aria-hidden="true"><use href="#forward"/></svg></a>
+ </div>
+ <ol id="skillSteps">
+  <li><h3>安装 Skill</h3><p>解压后，把 <code>exam-courseware</code> 文件夹放入助手的技能目录。请选择支持 Agent Skills、能写入文件并运行 Python 3.9+ 的助手。</p></li>
+  <li><h3>输入课程名</h3><div class="command"><code id="prompt">请用 exam-courseware 制作广东高考数学近五年的真题互动课件。</code><button id="copyBtn"><svg aria-hidden="true"><use href="#copy"/></svg><span aria-live="polite">复制</span></button></div><p>将示例换成你的考区和科目。助手无法联网时，可附上有权使用的原卷和参考答案。</p></li>
+  <li><h3>打开生成的 HTML</h3><p>核对每年的来源、题号与解题过程，试用分步讲解和互动。遇到缺卷或缺题，请将课件标为节选。</p></li>
+ </ol>
+</section>
+<footer id="project">
+ <div class="wrap">
+  <div><a href="#top" class="brand"><img src="atom.svg" width="38" height="38" alt="">格物课堂</a><p>3d-exam-explanation-web</p></div>
+  <div><h3>参与开源</h3><p>欢迎提交互动模型、测试结果和改进建议。</p><div class="footlinks"><a data-repo="" href="../README.md">项目说明</a><a data-repo="/blob/main/CONTRIBUTING.md" href="../CONTRIBUTING.md">贡献指南</a><a data-repo="/issues" href="../SECURITY.md">问题反馈</a></div></div>
+  <div><h3>使用许可</h3><p>代码 MIT · 原创讲稿 CC BY 4.0</p><div class="footlinks"><a data-repo="/blob/main/THIRD_PARTY_NOTICES.md" href="../THIRD_PARTY_NOTICES.md">素材说明</a><a href="SHA256SUMS.txt">文件校验</a><a href="#top">回到顶部 ↑</a></div></div>
+ </div>
+</footer>
+</body>
+</html>

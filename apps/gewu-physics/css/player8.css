@@ -1,0 +1,104 @@
+#lab.room8 #console{grid-area:console;min-width:0;position:relative;display:flex;flex-direction:column;gap:0;isolation:isolate;background:linear-gradient(110deg,#1e1632,#171127 72%,#261940);border-top:1px solid #a576ee44;padding:.42em clamp(12px,1.5vw,30px) .58em;color:#f6f2ff;font:500 clamp(13px,1.02vw,16px)/1.35 var(--ui)}
+#lab.room8 #console #captionRow{display:flex;justify-content:center;align-items:center;width:100%;height:2.6em;min-height:0;gap:1em;background:none;border:0;box-shadow:none;padding:0;margin:0 0 .22em}
+#lab.room8 #console #caption{flex:none;max-width:76%;font-size:calc(clamp(17px,1.36vw,23px)*var(--textFactor,1));line-height:1.35;font-weight:500;letter-spacing:.03em;color:#fffcff;text-align:center;overflow:auto;scrollbar-width:none;max-height:100%;text-wrap:balance}
+#lab.room8 #console #cue{display:inline-flex;align-items:center;justify-content:center;width:auto;min-width:0;max-width:26%;white-space:nowrap;padding:.32em .8em;color:#ffdd87;background:#ffce6a12;border:1px solid #ffcf7350;border-radius:1.25em;font-size:.96em;font-weight:560;line-height:1.3}
+#chapters8{display:flex;align-items:center;min-width:0}
+#lab.room8 #chapters8 button{display:flex;align-items:baseline;justify-content:start;text-align:left;min-width:0;gap:.75em;color:#bcb0d2;font-size:.98em;line-height:1.4;min-height:0;padding:0 6px 0 .75em;border-left:2px solid #8265ad;background:none;border-radius:0;white-space:nowrap}
+#lab.room8 #chapters8 button span{overflow:hidden;text-overflow:ellipsis}
+#lab.room8 #chapters8 button time{font-size:.9em;font-variant-numeric:tabular-nums;opacity:.84}
+#lab.room8 #chapters8 button.before8{border-color:#b285ed;color:#d3bbfb}
+#lab.room8 #chapters8 button:is(.now8,:hover){border-color:#ffd375;color:#ffe196}
+#lab.room8 #console .scrub{display:flex;align-items:center;position:relative;padding:0;margin:0;min-height:0;height:1.38em}
+#lab.room8 #console #seek{display:block;position:relative;z-index:1;width:100%;height:100%;appearance:none;background:none;cursor:pointer;margin:0;padding:0;border:0}
+#seek::-webkit-slider-runnable-track{height:5px;border-radius:20px;background:linear-gradient(90deg,#ad6eff,#ffdb81 var(--position),#5c4b76 var(--position))}
+#seek::-moz-range-track{height:5px;border-radius:20px;background:linear-gradient(90deg,#ad6eff,#ffdb81 var(--position),#5c4b76 var(--position))}
+#seek::-webkit-slider-thumb{width:13px;height:13px;appearance:none;margin-top:-4px;border-radius:50%;background:#ffdc86;border:1px solid #fff2c8;box-shadow:0 0 10px #ffbd5777}
+#seek::-moz-range-thumb{width:13px;height:13px;border-radius:50%;background:#ffdc86;border:1px solid #fff2c8}
+#lab.room8 #console #marks{position:absolute;pointer-events:none;top:50%;left:0;right:0;width:100%;height:0;z-index:2}
+#lab.room8 #console #marks i{position:absolute;top:0;transform:translate(-50%,-50%);height:5px;width:2px;border-radius:2px;background:#211936}
+#lab.room8 #console #marks i.chapter{width:3px;height:9px;background:#f4dbff}
+#lab.room8 #console .playrow,.transport8,.questionNav8,#lab.room8 #console #dwellStatus{display:flex;align-items:center;gap:clamp(3px,.52vw,10px);white-space:nowrap;min-width:0;justify-content:flex-start}
+#lab.room8 #console .playrow{margin:0;padding:0;gap:1.2vw;font-variant-numeric:tabular-nums}
+#lab.room8 #console .spacer,#lab.room8 .panehead .spacer{flex:1}
+#lab.room8 #console .playrow button,#lab.room8 #console #speed{display:inline-flex;align-items:center;justify-content:center;gap:.25em;height:2.55em;min-height:0;min-width:2.5em;flex:none;width:auto;border:0;border-radius:9px;color:#efeaff;background:none;padding:.34em .54em;font-size:1em;line-height:1.25;font-weight:520}
+#lab.room8 #console .playrow button svg{width:1.38em;height:1.38em}
+#lab.room8 #console .playrow button.active{background:#b88cf22b;color:#ffe091}
+#lab.room8 #console .playrow button:disabled{opacity:.45}
+#lab.room8 #console .playrow button:not(:disabled):hover,#lab.room8 #console #speed{background:#ffffff15}
+#lab.room8 #console #speed{color-scheme:dark;cursor:pointer;min-width:5.2em;appearance:auto}
+#lab.room8 #console #speed option{background:#2b1a43;color:white}
+#lab.room8 #console .playrow #play{width:2.95em;height:2.95em;padding:0;border-radius:50%;background:linear-gradient(125deg,#ffeaad,#ffcd64);box-shadow:0 2px 14px #ffce5e30;color:#382047}
+#lab.room8 #console .playrow #play:hover{filter:brightness(1.09)}
+#lab.room8 #console #play svg{width:1.48em;height:1.48em}
+#lab.room8 #console #duration5{display:flex;gap:.68em;align-items:center;padding:0 .5em;color:#f6efff}
+#lab.room8 #duration5 #left5{color:#c7b9dc;font-size:.94em}
+#lab.room8 #console .questionNav8{padding-left:1vw;border-left:1px solid #ffffff24}
+#lab.room8 #console .questionNav8 button{padding:.62em 1.14em;background:#ffffff0d;border:1px solid #ffffff1a}
+#lab.room8 #console .questionNav8 #later{background:linear-gradient(110deg,#8540db,#6928cc);border:1px solid #b991ff61;box-shadow:0 2px 12px #19093660;color:white;font-weight:600}
+#lab.room8 #console .questionNav8 button:hover{filter:brightness(1.2)}
+#lab.room8 #console #dwellStatus{border-radius:24px;border:1px solid #ffd57960;overflow:hidden;gap:0;background:linear-gradient(90deg,#ffca6524 var(--remain8),#332450 var(--remain8))}
+#lab.room8 #console #dwellStatus button{font-size:.97em;color:#ffe49a;min-width:0;gap:.38em;padding:0 .75em}
+#lab.room8 #console #dwellStatus #dwellSkip{background:#ffdf8b;color:#392335;font-weight:640;border-radius:0}
+#lab.room8 #console #dwellRing{display:grid;place-items:center;width:1.65em;height:1.65em;border-radius:50%;background:conic-gradient(#ffdb89 var(--remaining,100%),#77608a80 0)}
+#lab.room8 #console #dwellRing svg{width:calc(100% - 4px);height:calc(100% - 4px);padding:2px;border-radius:50%;background:#291c3e}
+#lab.room8 #console #dwellLeft{min-width:3.2em}
+#lab.room8 #console #dwellSkip span:last-child{display:flex}
+#lab.room8 #console #dwellSkip svg{width:1em;height:1em}
+#lab.room8 #console #scrubHint{z-index:4;bottom:100%}
+#popup.preferences8{max-width:min(94vw,620px)}
+#settings8{display:grid;gap:1.16em;font-size:clamp(14px,1.08vw,17px)}
+#settings8 :is(.choices8,.meter8,.rangeHead8,#info8,.toggles8,.frames8){display:flex;align-items:center;justify-content:space-between;gap:.65em}
+#settings8 select{display:block;margin-top:.4em;padding:.65em;width:100%;background:#f7f2ff;border:1px solid #ded0f9;border-radius:10px;color:#57249d;font:inherit}
+#settings8 .choices8 label{flex:1}
+#settings8 input{accent-color:#7735c6;cursor:pointer}
+#settings8 .meter8 input{min-width:0;flex:1}
+#settings8 output{min-width:4.3em;text-align:right;color:#6e2cbb;font-weight:650}
+#settings8 .rangeHead8{border-top:1px solid #ede4f3;padding-top:1em}
+#settings8 button{padding:.58em .8em;background:#f5effc;color:#63309d;border-radius:9px;font-size:.9em}
+#popup #modalBody #settings8 button[aria-pressed=true]{background:#6a28bc;color:white;box-shadow:inset 0 -2px #ffcf70}
+#settings8 .rangeHead8>div{display:flex;gap:.4em}
+#lab.room8 #console #chapters8 button{border-width:0 0 0 2px;box-shadow:none;outline-offset:1px}
+#lab.room8 #console #chapters8 button.now8{background:linear-gradient(90deg,#ffda8316,transparent 92%)}
+#settings8 #info8{font-size:.87em;color:#746386;min-height:2em}
+#settings8 #info8 button{white-space:nowrap}
+#settings8 .toggles8{flex-wrap:wrap;border-top:1px solid #ede4f3;padding-top:1em}
+#settings8 .toggles8 label{display:flex;align-items:center;gap:.4em;font-size:.93em}
+#settings8 .frames8{gap:5px}
+#settings8 .frames8 button{flex:1;padding:.62em .24em}
+#popup.preferences8 #modalFoot small{flex:1;white-space:normal;line-height:1.38}
+@media(max-width:1230px){
+ #lab.room8 #console .playrow{gap:.6vw}
+ #lab.room8 #console .transport8{gap:3px}
+ #lab.room8 #console #left5,#lab.room8.waiting8 #console :is(#minus,#plus){display:none}
+}
+@media(max-width:1000px){
+ #lab.room8 #console :is(#minus,#plus),#lab.room8.waiting8 #console :is(#duration5,#hold,#repeat){display:none}
+ #lab.room8 #console .questionNav8 button{padding-inline:.68em}
+}
+@media(max-width:820px){
+ #lab.room8 #console #chapters8 time,#lab.room8 #console :is(#repeat,#hold),#lab.room8.waiting8 #console .questionNav8{display:none}
+}
+@media(max-width:670px),(max-height:520px) and (orientation:landscape){
+ #lab.room8 #console{font-size:12px;padding:.27em .72em .38em}
+ #lab.room8 #console #chapters8{display:none}
+ #lab.room8 #console #captionRow{margin:0;height:2.45em;gap:6px}
+ #lab.room8 #console #caption{font-size:clamp(14px,3.7vw,17px);max-width:100%;line-height:1.22}
+ #lab.room8 #console #cue{display:none}
+ #lab.room8 #console .scrub{height:1.2em}
+ #lab.room8 #console .playrow{gap:3px}
+ #lab.room8 #console .transport8{gap:0}
+ #lab.room8 #console .playrow button,#lab.room8 #console #speed{min-width:2.5em;height:2.45em;padding:.25em .4em}
+ #lab.room8 #console .playrow #play{width:2.72em;height:2.72em}
+ #lab.room8 #console #duration5{font-size:11px;padding:0 3px}
+ #lab.room8 #console #speed{min-width:4.5em;padding:0 .2em}
+ #lab.room8 #console #dwellStatus button{padding-inline:.46em}
+ #lab.room8.waiting8 #console :is(#speed,#cc,#audio,#replayLine){display:none}
+}
+@media(max-width:670px){
+ #lab.room8 #console .questionNav8,#lab.room8 #console #replayLine,#lab.room8 #console #cc{display:none}
+ #lab.room8 #console #dwellState{display:none}
+}
+@media(max-width:375px){
+ #lab.room8 #console #audio,#lab.room8 #console #dwellSkip span:last-child{display:none}
+ #settings8 .toggles8 label{width:46%}
+}

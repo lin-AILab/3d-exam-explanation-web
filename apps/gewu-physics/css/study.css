@@ -1,0 +1,89 @@
+/* Selection and revision tools share the existing dialog's scroll area. */
+#popup .hHubTools{margin-left:auto;display:flex;align-items:center;gap:5px}
+#popup .hHubTools button,#popup #hStatus,#popup .hBuildSummary button,#popup .hBuildActions button{background:#ede6fa;color:#58358e;border-radius:9px;padding:8px 11px;font:600 14px var(--ui);white-space:nowrap}
+#popup .hHubTools button:hover,#popup #hStatus:hover,#popup .hBuildSummary button:hover,#popup .hBuildActions button:hover{background:#e5d8fa;color:#4d168f}
+#popup.hHub #modalTitle #close{margin-left:0}
+#popup .hTabs button{min-height:36px}
+#popup .hListRow button[data-open]{min-width:0;gap:10px}
+#popup .hListRow button[data-open]>span{min-width:0}
+#popup .hState{width:auto;height:auto;font-style:normal;font-size:12px;padding:3px 6px;white-space:nowrap;background:transparent;background:color-mix(in srgb,currentColor 9%,white)}
+#popup .hState:empty{display:none}
+.s已答对{color:#006455}
+#popup .hState.s待复习{color:#a1302b}
+#popup .hState.s学习中{color:#6139b0}
+#popup .hState.s已学完{color:#146972}
+#popup .hState.s已掌握{color:#1a7046}
+#popup .hOverview{grid-template-columns:repeat(6,1fr)}
+#popup .hOverview button:nth-child(3) strong{color:#167456}
+#popup .hOverview button:nth-child(5) strong{color:#bc433c}
+#popup .hQueueTag{background:#eee5ff;color:#6534a7;padding:.28em .7em;border-radius:8px;font-size:14px;flex-shrink:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#popup .hReaderName{white-space:nowrap}
+#popup [data-star]{flex-shrink:0}
+#lab #lessonFooter #later:has(.hSeq){flex-grow:1.5;gap:.35em}
+#lab #lessonFooter .hSeq{font-size:.85em;color:#614690;font-weight:500;font-variant-numeric:tabular-nums}
+#popup .hSetList{display:grid;gap:7px}
+#popup .hSetList button{padding:13px;border-radius:10px;background:white;justify-content:flex-start;text-align:left;border:1px solid var(--edge)}
+#popup .hSetList b{color:#6a33c1}
+#popup .hSetList small{margin-left:auto;color:#6b597e}
+#popup .hBuildFilters,#popup #bList{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}
+#popup .hBuildFilters{grid-template-columns:repeat(4,minmax(0,1fr))}
+#popup.hBuilder select,#popup #bJump,#popup #hReason,#popup #bCount{background:white;border:1px solid var(--edge);font:14px var(--ui);padding:9px;border-radius:10px;color:#3b2c54;min-width:0;max-width:100%}
+#popup #hReason{font-size:13px;padding:6px 9px}
+#popup #bCount{width:60px}
+#popup .hBuildSummary,#popup .hBuildActions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;color:#635574;font-size:14px;margin:10px 0}
+#popup .hBuildSummary span{margin-left:auto;font-size:13px}
+#popup .hBuildActions #bMatches{margin-right:auto}
+#popup #bList{overflow-y:auto;max-height:49dvh;padding-right:3px;scrollbar-width:thin}
+#popup #bList label{background:#fff;display:flex;align-items:center;gap:9px;border:1px solid var(--edge);border-radius:12px;padding:9px;font-weight:600;cursor:pointer;font-size:15px}
+#popup #bList label:has(:checked){border-color:#9f70e0;background:#f1e8fe}
+#popup #bList label:hover{border-color:#ad8fda}
+#popup #bList input{width:18px;height:18px;accent-color:#6e32c9;flex-shrink:0}
+#popup #bList small{display:block;font-size:12px;color:#6c5c7f;font-weight:400;margin-top:4px}
+#popup #bList b{margin-left:auto;font-size:13px;color:#594578;white-space:nowrap}
+#popup #bList .hEmpty{grid-column:1/-1}
+#popup #bTotal{margin-left:auto;font-weight:600;font-size:14px;color:#6231aa}
+#popup .hExamResponse button[data-alt]{width:42px;border:1px solid #e1d9f2}
+#popup .hExamResponse button[data-alt].hDone{background:#6c2fc3;border-color:#6c2fc3}
+#popup.hQuiz #modalTitle{flex-wrap:wrap}
+#popup.hQuiz #modalTitle span{font-size:14px;color:#675182}
+@media(max-width:675px){
+ #popup.hHub .hSub{display:none}
+ #popup .hHubTools button{font-size:13px;padding:8px}
+ #popup .hTabs button{font-size:12px;padding:7px 2px}
+ #popup .hOverview{grid-template-columns:repeat(3,1fr);gap:6px}
+ #popup .hOverview button{padding:7px 2px}
+ #popup .hBuildFilters{grid-template-columns:1fr 1fr;gap:6px}
+ #popup #bList{max-height:47dvh;grid-template-columns:1fr}
+ #popup .hBuildActions,#popup .hBuildActions button,#popup .hBuildSummary button{font-size:12px;gap:5px}
+ #popup .hBuildActions button,#popup .hBuildSummary button{padding:9px 7px}
+ #popup #bCount{width:44px;padding:7px 5px}
+ #popup #bTotal{font-size:12px}
+ #popup.hBuilder #modalFoot button{padding:9px 7px;font-size:12px;white-space:nowrap}
+ #popup .hQueueTag{font-size:12px;padding:.35em .5em}
+ #popup .hSetList button{display:grid;grid-template-columns:auto 1fr;gap:5px 9px}
+ #popup .hSetList small{margin-left:0;grid-column:2}
+ #popup.hQuiz #modalTitle{font-size:14px}
+ #popup.hQuiz #modalTitle span{font-size:12px}
+ #popup #bJump{font-size:12px;padding:8px 3px}
+ #popup .hListRow button[data-open]{padding-left:9px;gap:6px}
+ #popup .hState{font-size:11px;padding:3px 5px}
+ #popup #bList label{font-size:14px}
+ #popup .hExamResponse button[data-alt]{width:34px}
+}
+@media(max-width:375px){
+ #popup .hHubTools svg{display:none}
+ #popup .hHubTools button{font-size:12px;padding:7px 5px}
+ #popup .hTabs button{font-size:11px;padding-inline:1px}
+ #popup.hBuilder #modalFoot{flex-wrap:wrap}
+ #popup .hListRow small{font-size:11px}
+ #popup.hQuiz #modalTitle span{order:3;width:100%}
+ #popup .hReaderName{font-size:14px}
+ #popup.hRead [data-star]{width:26px}
+}
+@media(max-height:500px) and (orientation:landscape){
+ #popup.hHub .hTabs{margin-bottom:6px}
+ #popup .hFilters select,#popup .hFilters label{height:33px}
+ #popup.hHub #modalFoot{padding-top:6px}
+ #popup .hTabs button{min-height:27px;padding-block:5px}
+ #popup #bList{overflow-y:visible;max-height:none}
+}
