@@ -1,19 +1,14 @@
-[中文](README.md) · [Materials and attribution](THIRD_PARTY_NOTICES.md) · [Voice options](guide/VOICE.md)
+# Gewu Classroom · Five years of interactive exam lessons
+
+**[⬇ Download Skill (ZIP)](https://github.com/lin-AILab/3d-exam-explanation-web/releases/latest/download/exam-courseware.zip)**　·　**[⬇ Download offline HTML](https://github.com/lin-AILab/3d-exam-explanation-web/releases/latest/download/physics.html)**　·　**[▶ Try the course online](https://lin-ailab.github.io/3d-exam-explanation-web/physics.html)**
+
+Use the Skill to build a course in another subject. To study Guangdong physics, open the online lessons or download `physics.html` and double-click it to study offline.
 
 ![Gewu Classroom](docs/media/banner.jpg)
 
-# Gewu Classroom · Five years of interactive exam lessons
+[中文](README.md) · [Project site and demos](https://lin-ailab.github.io/3d-exam-explanation-web/) · [Quick start](guide/QUICKSTART.md) · [Materials and attribution](THIRD_PARTY_NOTICES.md) · [Voice options](guide/VOICE.md)
 
-[Open the Guangdong physics course](https://lin-ailab.github.io/3d-exam-explanation-web/physics.html) · [Visit the project site and demos](https://lin-ailab.github.io/3d-exam-explanation-web/)
-
-The online course loads images by page and narration by question. For a classroom without internet access, download the complete HTML file in advance. To create lessons from the last five years of exams in another subject, install the Skill and give your coding assistant a course name.
-
-| Download | What you get | First step |
-| --- | --- | --- |
-| [Download Skill](https://github.com/lin-AILab/3d-exam-explanation-web/releases/latest/download/exam-courseware.zip) | A reusable Skill for creating lessons in other subjects | Extract `exam-courseware.zip` and install the folder as described below |
-| [Download offline HTML](https://github.com/lin-AILab/3d-exam-explanation-web/releases/latest/download/physics.html) | The Guangdong physics course with offline narration and simulations | Open `physics.html` in a browser, even without a connection |
-
-The repository also includes the [Skill archive](docs/exam-courseware.zip) and [offline HTML](examples/physics.html). Saving the online page alone leaves out the separate images and audio.
+The online course loads images and narration on demand. Saving the web page alone leaves out those files.
 
 ## Install the Skill
 
@@ -67,6 +62,8 @@ Online playback waits for the full track for the current question, then keeps na
 Open **播放与板书设置** to mute the audio or choose **导入本机配音包** to load a matching [voice pack](guide/VOICE.md) you have permission to use. To remember it on a personal device, check **导入时记住配音** before importing. Removing the pack restores the default narration.
 
 ## Build locally
+
+Compare your build with the [Skill archive](docs/exam-courseware.zip) and [offline HTML](examples/physics.html) in this repository.
 
 Use Python 3.9+ in the project root. This rebuilds `examples/physics.html`, `docs/exam-courseware.zip` and their checksums. Only the optional browser tests require Playwright and Chromium.
 

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="228" height="76" viewBox="0 0 228 76" role="img" aria-labelledby="label">
+  <title id="label">下载完全离线版 HTML · 含录音 · 69.8 MB</title>
+  <defs>
+    <linearGradient id="bg" x2="1" y2=".6">
+      <stop stop-color="#392761"/>
+      <stop offset="1" stop-color="#221644"/>
+    </linearGradient>
+  </defs>
+  <rect x="2.5" y="3.5" width="223" height="69" rx="14" fill="url(#bg)" stroke="#9872df"/>
+  <g transform="translate(14 21)" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M8 3h11l7 7v18a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm11 0v7h7"/>
+      <path d="M16 13v9m-4-4 4 4 4-4m-9 8h10" stroke="#ffe08f"/>
+  </g>
+  <g font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
+    <text x="56" y="34" font-weight="700" font-size="17" fill="#ffffff">下载完全离线版</text>
+    <text x="56" y="55" font-weight="500" font-size="12" fill="#f2eaff" xml:space="preserve">HTML  ·  69.8 MB  ·  含录音</text>
+  </g>
+</svg>

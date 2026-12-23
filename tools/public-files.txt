@@ -318,6 +318,9 @@ guide/RELEASE.md
 guide/RELEASE_NOTES.md
 guide/SKILL_INSTALL.md
 guide/VOICE.md
+guide/buttons/offline.svg
+guide/buttons/online.svg
+guide/buttons/skill.svg
 skills/exam-courseware/SKILL.md
 skills/exam-courseware/agents/openai.yaml
 skills/exam-courseware/assets/app.js

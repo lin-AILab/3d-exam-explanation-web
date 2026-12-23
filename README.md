@@ -1,19 +1,20 @@
-[English](README_EN.md) · [使用指南](guide/QUICKSTART.md) · [资料与许可](THIRD_PARTY_NOTICES.md) · [讲解声音](guide/VOICE.md) · [参与贡献](CONTRIBUTING.md)
+<h1 align="center">格物课堂 · 五年真题互动精讲</h1>
+
+<p align="center">
+  <a href="https://github.com/lin-AILab/3d-exam-explanation-web/releases/latest/download/exam-courseware.zip"><img src="guide/buttons/skill.svg" width="228" alt="下载 Skill 技能包（ZIP）"></a>
+  <a href="https://github.com/lin-AILab/3d-exam-explanation-web/releases/latest/download/physics.html"><img src="guide/buttons/offline.svg" width="228" alt="下载完全离线版 HTML"></a>
+  <a href="https://lin-ailab.github.io/3d-exam-explanation-web/physics.html"><img src="guide/buttons/online.svg" width="228" alt="在线体验广东高考物理课件"></a>
+</p>
+
+<p align="center">
+  制作新课件请下载 <a href="https://github.com/lin-AILab/3d-exam-explanation-web/releases/latest/download/exam-courseware.zip"><strong>Skill 技能包</strong></a>。学习广东物理真题可下载 <a href="https://github.com/lin-AILab/3d-exam-explanation-web/releases/latest/download/physics.html"><strong>离线 HTML</strong></a>，也可<a href="https://lin-ailab.github.io/3d-exam-explanation-web/physics.html"><strong>直接在线听课</strong></a>。
+</p>
 
 ![格物课堂 · 真题互动精讲](docs/media/banner.jpg)
 
-# 格物课堂 · 五年真题互动精讲
+[English](README_EN.md) · [官网与操作演示](https://lin-ailab.github.io/3d-exam-explanation-web/) · [使用指南](guide/QUICKSTART.md) · [资料与许可](THIRD_PARTY_NOTICES.md) · [讲解声音](guide/VOICE.md) · [参与贡献](CONTRIBUTING.md)
 
-[在线体验广东高考物理](https://lin-ailab.github.io/3d-exam-explanation-web/physics.html) · [查看官网与操作演示](https://lin-ailab.github.io/3d-exam-explanation-web/)
-
-在线版按页加载题图，选题后加载对应讲解。如果教室没有网络，请提前下载完全离线版。想制作其他课程的近五年真题课件，安装 Skill 后告诉编程助手课程名称即可。
-
-| 下载 | 适合谁 | 如何开始 |
-| --- | --- | --- |
-| [下载 Skill](https://github.com/lin-AILab/3d-exam-explanation-web/releases/latest/download/exam-courseware.zip) | 想制作其他课程的老师和开发者 | 解压 `exam-courseware.zip`，按下方说明安装后输入课程名 |
-| [下载完全离线版 HTML](https://github.com/lin-AILab/3d-exam-explanation-web/releases/latest/download/physics.html) | 想讲题、练习或复习的师生 | 双击 `physics.html`，首次打开即可离线读题、听讲解、做实验 |
-
-仓库也提供 [Skill 压缩包](docs/exam-courseware.zip) 和 [离线 HTML](examples/physics.html)。在线版的题图和录音是独立文件，直接另存在线页面无法获得完整离线课件。
+双击下载的 `physics.html` 就能离线读题、听讲解、做实验。在线版按需加载题图和录音，直接另存网页无法获得完整课件。
 
 ## 安装 Skill
 
@@ -73,6 +74,8 @@
 - 浏览器在本机自动保存学习进度、笔记和设置。请用同一浏览器打开原路径下的课件。重要笔记可在「课堂笔记」中打印或存为 PDF。
 
 ## 本地重建
+
+仓库中的 [Skill 压缩包](docs/exam-courseware.zip) 和 [离线 HTML](examples/physics.html) 可用于比对构建结果。
 
 在仓库根目录使用 Python 3.9+ 即可重建。脚本更新 `examples/physics.html`、`docs/exam-courseware.zip` 和校验文件，使用仓库内的题图和成品音轨。
 
